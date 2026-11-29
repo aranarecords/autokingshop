@@ -1,0 +1,17 @@
+{
+  "name": "Autoking Taller",
+  "short_name": "Autoking",
+  "description": "App del taller Autoking Houston LLC: recibir vehículos, citas, órdenes, facturas, caja e inventario.",
+  "lang": "es",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a2252",
+  "theme_color": "#0a2252",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autoking Houston LLC</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2252">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Autoking">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#16202b;--mut:#5b6877;--line:#d0d7df;--acc:#0b6e8a;--accink:#fff;--warn:#c2410c;--ok:#1a7f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--card:#18212b;--ink:#e8edf2;--mut:#98a5b3;--line:#2b3744;--acc:#4fb3d1;--accink:#06222c;--warn:#f08a57;--ok:#5cc58b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161d;--card:#18212b;--ink:#e8edf2;--mut:#98a5b3;--line:#2b3744;--acc:#4fb3d1;--accink:#06222c;--warn:#f08a57;--ok:#5cc58b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:0 0 12px}
+.sub,.mut{color:var(--mut);font-size:.9rem}
+.sub{margin:0 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font-family:inherit;font-size:1rem}
+.tabs button{flex:1 1 140px;min-height:52px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.f{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+input[type=text],input[type=tel],input[type=search],textarea{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0}
+.chip span{display:block;padding:12px 18px;min-height:48px;border:1px solid var(--line);border-radius:999px;font-weight:600;background:var(--bg)}
+.chip input:checked+span{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.dmg{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+#car{width:min(200px,55vw);height:auto;touch-action:manipulation;cursor:crosshair}
+.cb{fill:var(--bg);stroke:var(--mut);stroke-width:2}
+.cw{fill:var(--line);stroke:var(--mut);stroke-width:1.5}
+.tire{fill:var(--mut)}
+.m circle{fill:var(--warn)}
+.m text{fill:#fff;font-size:12px;font-weight:700;text-anchor:middle}
+.m{cursor:pointer}
+.dtx{flex:1;min-width:220px;display:grid;gap:12px}
+.th{position:relative;display:inline-block;margin:0 10px 8px 0}
+.th img{width:96px;height:72px;object-fit:cover;border-radius:6px;display:block}
+.th button{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;border:0;background:var(--warn);color:#fff}
+#sig{width:100%;aspect-ratio:4/1;height:auto;background:#fff;border:1px dashed var(--mut);border-radius:8px;touch-action:none;display:block}
+.btn{min-height:52px;padding:0 24px;border-radius:10px;border:0;background:var(--acc);color:var(--accink);font-weight:700;font-size:1.05rem}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:44px;padding:0 16px;margin-top:8px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#msg{font-weight:600}.ok{color:var(--ok)}.bad{color:var(--warn)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+summary{min-height:52px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.rc{border-top:1px solid var(--line);padding:10px 0}
+#mqn{display:inline-block;min-width:1.4em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--bad,#c0392b);color:#fff;font-size:.8em;line-height:1.4em;text-align:center}
+#mq textarea{width:100%;min-height:90px;margin:6px 0}
+.ph img{width:96px;height:72px;object-fit:cover;border-radius:6px;margin:6px 8px 0 0}
+.v{margin:6px 0;font-weight:600}
+[hidden]{display:none!important}
+select,input[type=number],input[type=date],input[type=time]{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.bar select{flex:1;min-width:180px;width:auto}
+.ln{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ln .d{grid-column:span 2}
+.ln .btn{margin:0}
+.tot{line-height:1.7;text-align:right}
+.tk{background:#fff;color:#000;max-width:302px;margin:0 auto 12px;padding:14px 12px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line)}.tk p{margin:4px 0}.tk hr{border:0;border-top:1px dashed #000}.tc{text-align:center}.tr{display:flex;justify-content:space-between;gap:8px}
+.it{width:100%;border-collapse:collapse}.it td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}.it td:last-child{text-align:right}
+body.nl .wrap>:not(h1):not(#cn):not(#login):not(#inst){display:none!important}
+#login{max-width:420px}#login input{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.pw{position:relative;display:block}.pw input{padding-right:52px!important}.pw button{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:46px;height:44px;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}.pw button svg{width:24px;height:24px}
+#inst{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}#inst .btn{min-height:44px;padding:0 18px;font-size:1rem}#inst p{margin:0;flex:1 1 220px}
+.eq{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.eq:first-child{border-top:0}.eq>div{flex:1 1 220px}.eq select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:0 8px}.eq .btn.alt{margin:0}.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.lk{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;font-size:inherit;cursor:pointer}
+@media print{.wrap>*{display:none!important}.wrap>#invw.on{display:block!important}.np{display:none!important}body{background:#fff!important;color:#000!important}.sec{background:#fff}}
+</style></head>
+<body class="nl"><div class="wrap">
+<h1>Autoking Houston LLC <button type="button" id="lang" class="lk" style="font-size:.95rem;font-weight:600;vertical-align:middle;margin-left:8px">English</button></h1>
+<p class="sub" id="cn">Conectando…</p>
+<div id="inst" class="sec" hidden><p id="insttx">Instala la app en este aparato para abrirla con un toque, como cualquier otra app.</p><button type="button" class="btn" id="instb">Instalar app</button><button type="button" class="lk" id="instx">Ahora no</button></div>
+<form id="login" class="sec" autocomplete="on" hidden>
+<h2>Entrar</h2>
+<div style="display:grid;gap:12px">
+<label class="f">Correo<input type="email" id="lem" autocomplete="username" inputmode="email" required></label>
+<label class="f">Contraseña<input type="password" id="lpw" autocomplete="current-password" required></label>
+<button class="btn" type="submit" id="lbt">Entrar</button>
+<p id="lmsg" class="bad" role="status" aria-live="polite" style="margin:0"></p>
+<button type="button" class="lk" id="lfg" style="justify-self:start">¿Olvidaste tu contraseña?</button>
+<div id="rst" hidden style="display:grid;gap:12px">
+<p class="mut" id="rsti" style="margin:0"></p>
+<label class="f" id="rstcl">Código del correo<input type="text" id="rstc" inputmode="numeric" autocomplete="one-time-code"></label>
+<label class="f">Contraseña nueva<input type="password" id="rstp" autocomplete="new-password"></label>
+<button class="btn" type="button" id="rstb">Cambiar contraseña</button>
+</div>
+</div>
+</form>
+<div class="tabs" role="tablist">
+<button role="tab" data-tab="recibo" aria-selected="true">Recibir vehículo</button>
+<button role="tab" data-tab="citas" aria-selected="false">Citas<span id="mqn" hidden></span></button>
+<button role="tab" data-tab="rapida" aria-selected="false">Venta rápida</button>
+<button role="tab" data-tab="ordenes" aria-selected="false">Órdenes y facturas</button>
+<button role="tab" data-tab="inventario" aria-selected="false">Inventario</button>
+<button role="tab" data-tab="caja" aria-selected="false">Caja</button>
+<button role="tab" data-tab="clientes" aria-selected="false">Clientes</button>
+<button role="tab" data-tab="equipo" aria-selected="false" hidden>Equipo</button>
+</div>
+
+<div id="t-recibo">
+<form id="f" autocomplete="off">
+<div class="sec"><h2>Cliente</h2><div class="g">
+<label class="f">Teléfono<input type="tel" id="phone" inputmode="tel"></label>
+<label class="f">Nombre del cliente<input type="text" id="name"></label>
+</div></div>
+<div class="sec"><h2>Vehículo</h2><div class="g">
+<label class="f">Placa<input type="text" id="plate" autocapitalize="characters"></label>
+<label class="f">Año<input type="text" id="year" inputmode="numeric"></label>
+<label class="f">Marca<input type="text" id="make"></label>
+<label class="f">Modelo<input type="text" id="model"></label>
+<label class="f">Kilometraje<input type="text" id="km" inputmode="numeric"></label>
+<label class="f">Gasolina: <output id="fuelv">1/2</output><input type="range" id="fuel" min="0" max="8" value="4"></label>
+</div></div>
+<div class="sec"><h2>Servicios que pide el cliente</h2><div class="chips">
+<label class="chip"><input type="checkbox" name="sv" value="Llantas nuevas"><span>Llantas nuevas</span></label>
+<label class="chip"><input type="checkbox" name="sv" value="Llantas usadas"><span>Llantas usadas</span></label>
+<label class="chip"><input type="checkbox" name="sv" value="Alineación"><span>Alineación</span></label>
+<label class="chip"><input type="checkbox" name="sv" value="Balanceo"><span>Balanceo</span></label>
+<label class="chip"><input type="checkbox" name="sv" value="Parche"><span>Parche</span></label>
+<label class="chip"><input type="checkbox" name="sv" value="Diagnóstico"><span>Diagnóstico</span></label>
+<label class="chip"><input type="checkbox" name="sv" value="Otro"><span>Otro</span></label>
+</div></div>
+<div class="sec"><h2>Estado del vehículo al recibirlo</h2><div class="dmg">
+<svg id="car" viewBox="0 0 160 300" role="img" aria-label="Diagrama del vehículo visto desde arriba. Toca para marcar daños.">
+<rect class="tire" x="14" y="55" width="16" height="44" rx="4"/><rect class="tire" x="130" y="55" width="16" height="44" rx="4"/>
+<rect class="tire" x="14" y="200" width="16" height="44" rx="4"/><rect class="tire" x="130" y="200" width="16" height="44" rx="4"/>
+<rect class="cb" x="28" y="12" width="104" height="276" rx="44"/>
+<path class="cw" d="M42 76 Q80 62 118 76 L112 106 H48 Z"/>
+<path class="cw" d="M48 214 H112 L118 238 Q80 250 42 238 Z"/>
+<rect class="cw" x="48" y="116" width="64" height="88" rx="10"/>
+<g id="mk" class="m"></g></svg>
+<div class="dtx"><p id="mc" class="mut" aria-live="polite"></p>
+<label class="f">Notas del estado<textarea id="notes" placeholder="Rayón en puerta derecha, llanta trasera desgastada…"></textarea></label></div>
+</div></div>
+<div class="sec"><h2>Fallas que presenta el vehículo</h2><label class="f">Lo que el cliente reporta al llegar<textarea id="fails" placeholder="Ruido al frenar, vibra el volante en carretera, luz de check engine encendida…"></textarea></label></div>
+<div class="sec"><h2>Fotos (hasta 4)</h2><div id="th"></div>
+<label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">Agregar foto<input type="file" id="ph" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+<div class="sec"><h2>Firma del cliente</h2><canvas id="sig" width="640" height="160"></canvas>
+<button type="button" class="btn alt" id="clr">Borrar firma</button></div>
+<div class="bar"><button class="btn" type="submit">Guardar recibo</button><span id="msg" role="status" aria-live="polite"></span></div>
+</form></div>
+
+<div id='t-rapida' hidden><form id='qf' autocomplete='off'>
+<div class='sec'><h2>Cliente</h2><div class='g'>
+<label class='f'>Nombre<input type='text' id='qn'></label>
+<label class='f'>Placas<input type='text' id='qp' autocapitalize='characters'></label>
+<label class='f'>Teléfono<input type='tel' id='qt' inputmode='tel'></label>
+<label class='f'>Email<input type='text' id='qe' inputmode='email'></label></div></div>
+<div class='sec'><h2>Servicio</h2><div class='chips'>
+<label class='chip'><input type='checkbox' name='qs' value='Plug'><span>Plug</span></label>
+<label class='chip'><input type='checkbox' name='qs' value='Patch'><span>Patch</span></label>
+<label class='chip'><input type='checkbox' name='qs' value='Valve'><span>Valve</span></label>
+<label class='chip'><input type='checkbox' name='qs' value='Rotation'><span>Rotation</span></label>
+<label class='chip'><input type='checkbox' name='qs' value='Balance'><span>Balance</span></label>
+<label class='chip'><input type='checkbox' name='qs' value='Change tire' id='qct'><span>Change tire</span></label>
+<label class='chip'><input type='checkbox' name='qs' value='Other'><span>Other</span></label>
+</div>
+<div id='qtire' hidden style='margin-top:16px'><h2>Llanta</h2><div class='chips'>
+<label class='chip'><input type='radio' name='qk' value='New' checked><span>New</span></label>
+<label class='chip'><input type='radio' name='qk' value='Pre-owned'><span>Pre-owned</span></label></div>
+<label class='f' style='margin-top:12px'>Medida<input type='text' id='qz' placeholder='225/65R17'></label></div></div>
+<div class='sec'><label class='f' style='grid-auto-flow:column;justify-content:start;align-items:center;gap:12px'><input type='checkbox' id='qc' style='width:24px;height:24px'>El cliente acepta recibir recordatorios por mensaje</label></div>
+<div class='bar'><button class='btn' type='submit'>Crear venta</button><span id='qmsg' class='bad' role='status' aria-live='polite'></span></div>
+</form></div>
+<div id='t-ordenes' hidden>
+<div class='sec'><h2>Nueva orden de trabajo</h2><div class='bar'><select id='pi' aria-label='Recibo pendiente'></select><button class='btn' id='nw' type='button'>Crear orden</button><button class='btn alt' id='nwe' type='button' style='margin:0'>Crear estimado</button></div><p class='mut' style='margin-top:8px'>El estimado puede salir de un recibo o hacerse sin recibo. Vale 30 días.</p></div>
+<div class='sec'><label class='f'>Impuesto sobre partes y accesorios (%)<input type='number' id='tax' step='0.01' min='0' inputmode='decimal'></label><p class='mut'>La mano de obra de reparación no paga impuesto de ventas en Texas. Confirma la tasa con tu contador.</p><div class='g' style='margin-top:12px'><label class='f'>Dirección del taller (sale en la factura)<input type='text' id='sdir'></label><label class='f'>Teléfono del taller<input type='tel' id='stel' inputmode='tel'></label></div></div>
+<div id='pp'></div>
+<div id='ol'></div></div>
+<div id='invw' hidden></div>
+<div id='t-citas' hidden>
+<div id='mq'></div>
+<form id='af' class='sec' autocomplete='off'><h2>Nueva cita</h2><div class='g'>
+<label class='f'>Teléfono<input type='tel' id='at' inputmode='tel'></label>
+<label class='f'>Nombre<input type='text' id='an'></label>
+<label class='f'>Placa<input type='text' id='ap' autocapitalize='characters'></label>
+<label class='f'>Fecha<input type='date' id='ad'></label>
+<label class='f'>Hora<input type='time' id='ah' step='900'></label></div>
+<h2 style='margin-top:16px'>Servicio</h2><div class='chips'>
+<label class='chip'><input type='checkbox' name='as' value='Llantas nuevas'><span>Llantas nuevas</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Llantas usadas'><span>Llantas usadas</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Alineación'><span>Alineación</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Balanceo'><span>Balanceo</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Parche'><span>Parche</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Cambio de aceite'><span>Cambio de aceite</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Diagnóstico'><span>Diagnóstico</span></label>
+<label class='chip'><input type='checkbox' name='as' value='Otro'><span>Otro</span></label></div>
+<label class='f' style='margin:12px 0'>Notas<textarea id='ax' placeholder='Medida de llanta, ruido al frenar…'></textarea></label>
+<div class='bar'><button class='btn' type='submit'>Guardar cita</button><span id='amsg' role='status' aria-live='polite'></span></div></form>
+<div id='al'></div></div>
+<div id='t-inventario' hidden>
+<div id='ilow'></div>
+<form id='if' class='sec' autocomplete='off'><h2>Agregar al inventario</h2><div class='g'>
+<label class='f'>Tipo<select id='icat'><option value='llanta'>Llanta</option><option value='parte'>Parte</option><option value='acc'>Accesorio</option></select></label>
+<label class='f' id='isz'>Medida<input type='text' id='isize' placeholder='225/65R17' autocapitalize='characters'></label>
+<label class='f'>Marca o descripción<input type='text' id='idd' placeholder='Michelin Defender, filtro de aceite…'></label>
+<label class='f'>Cantidad<input type='number' id='iqty' min='0' step='1' inputmode='numeric' value='1'></label>
+<label class='f'>Costo c/u<input type='number' id='icost' min='0' step='0.01' inputmode='decimal'></label>
+<label class='f'>Precio de venta c/u<input type='number' id='iprice' min='0' step='0.01' inputmode='decimal'></label>
+<label class='f'>Mínimo en stock<input type='number' id='imin' min='0' step='1' inputmode='numeric' value='2'></label>
+<label class='f'>Proveedor<input type='text' id='iprov'></label></div>
+<div class='chips' id='icd' style='margin-top:12px'><label class='chip'><input type='radio' name='icond' value='Nueva' checked><span>Nueva</span></label><label class='chip'><input type='radio' name='icond' value='Usada'><span>Usada</span></label></div>
+<div class='bar' style='margin-top:12px'><button class='btn' type='submit'>Guardar artículo</button><span id='imsg' role='status' aria-live='polite'></span></div></form>
+<div class='sec'><div class='g'><label class='f'>Buscar por medida, marca o proveedor<input type='search' id='iq'></label><label class='f'>Tipo<select id='icf'><option value=''>Todos</option><option value='llanta'>Llantas</option><option value='parte'>Partes</option><option value='acc'>Accesorios</option></select></label></div><p class='mut' id='isum' style='margin-top:8px'></p></div>
+<div class='sec' id='il'></div></div>
+<div id='t-caja' hidden><div id='kgate' class='sec'></div><div id='kbody' hidden>
+<div class='sec'><div class='bar'><label class='f' style='flex:1;min-width:180px'>Día<input type='date' id='kd'></label></div><div id='kst'></div><p id='kmsg' role='status' aria-live='polite'></p></div>
+<div class='sec'><h2>Ingresos del día</h2><div id='kin'></div></div>
+<div class='sec'><h2>Egresos del día</h2><div id='kex'></div>
+<form id='kef' class='g' style='margin-top:12px' autocomplete='off'><label class='f'>Qué se pagó<input type='text' id='ked' placeholder='Comida, gasolina, llantas usadas…'></label><label class='f'>Monto<input type='number' id='kea' min='0' step='0.01' inputmode='decimal'></label><label class='f'>Forma de pago<select id='kem'><option>Cash</option><option>Card</option><option>Zelle</option><option>Cash App</option><option>Apple Pay</option><option>Cheque</option><option>Transferencia</option></select></label><button class='btn' type='submit' style='align-self:end'>Agregar egreso</button></form></div>
+<div class='sec'><h2>Cuentas por cobrar</h2><p class='mut'>Órdenes con saldo que todavía no se cobran.</p><div id='kar'></div></div>
+<div class='sec'><h2>Cuentas por pagar</h2><div id='kap'></div>
+<form id='kpf' class='g' style='margin-top:12px' autocomplete='off'><label class='f'>Proveedor<input type='text' id='kpp'></label><label class='f'>Concepto<input type='text' id='kpd' placeholder='Factura de llantas, renta…'></label><label class='f'>Monto<input type='number' id='kpa' min='0' step='0.01' inputmode='decimal'></label><label class='f'>Vence<input type='date' id='kpv'></label><button class='btn' type='submit' style='align-self:end'>Agregar cuenta</button></form></div>
+<div class='sec'><h2>Cierre de caja</h2><div class='g'><label class='f'>Fondo inicial en efectivo<input type='number' id='kf' min='0' step='0.01' inputmode='decimal' value='0'></label><label class='f'>Efectivo contado al cierre<input type='number' id='kc' min='0' step='0.01' inputmode='decimal'></label></div><div id='kcash' style='margin:12px 0'></div><label class='f'>Notas del cierre<textarea id='kn' placeholder='Faltante por cambio, retiro del dueño…'></textarea></label>
+<div class='bar' style='margin-top:12px'><button type='button' class='btn' data-kclose>Cerrar caja</button><button type='button' class='btn alt' data-kpdf style='margin:0'>Descargar reporte PDF</button></div></div>
+<div class='bar'><button type='button' class='btn alt' data-klock>Bloquear caja</button><button type='button' class='btn alt' data-kpin>Cambiar PIN</button></div></div></div>
+<div id="t-equipo" hidden>
+<div class="sec"><h2>Agregar persona al equipo</h2>
+<p class="mut">Escribe su correo y una contraseña para que entre. Después dale la contraseña en persona. Puede cambiarla con "¿Olvidaste tu contraseña?".</p>
+<form id="eqf" class="g" autocomplete="off">
+<label class="f">Nombre<input type="text" id="eqn" required></label>
+<label class="f">Correo<input type="email" id="eqc" inputmode="email" autocomplete="off" required></label>
+<label class="f">Contraseña para entrar<input type="text" id="eqp" minlength="6" autocomplete="new-password" required></label>
+<label class="f">Puesto<select id="eqr"><option value="mecanico">Mecánico o ayudante</option><option value="oficina">Oficina</option><option value="dueno">Dueño</option></select></label>
+<div class="bar"><button class="btn" type="submit" id="eqb">Agregar</button><span id="eqm" role="status" aria-live="polite"></span></div></form>
+<p class="mut" style="margin:12px 0 0"><b>Mecánico o ayudante:</b> recibe vehículos, citas, órdenes, inventario y clientes. No ve la caja ni los cobros.<br><b>Oficina:</b> todo lo anterior, más caja, cobros y mensajes.<br><b>Dueño:</b> todo, más este equipo y los datos del taller.</p></div>
+<div class="sec"><h2>Equipo</h2><div id="eql"><p class="mut">Cargando…</p></div></div>
+</div>
+<div id="t-clientes" hidden>
+<div class="sec"><label class="f">Buscar por nombre, teléfono, placa o modelo<input type="search" id="q"></label></div>
+<div id="cl"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),KEY='autoking:v1',FU=['Vacío','1/8','1/4','3/8','1/2','5/8','3/4','7/8','Lleno'];
+let db={c:[],v:[],i:[],n:0},marks=[],photos=[],signed=false;
+try{const r=localStorage.getItem(KEY);if(r)db=JSON.parse(r)}catch(e){}
+const save=()=>{let ok=true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){ok=!!me}push();return ok};
+const uid=()=>Math.random().toString(36).slice(2,9),dig=s=>String(s).replace(/\D/g,'');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(t,bad)=>{const m=$('#msg');m.textContent=t;m.className=bad?'bad':'ok'};
+
+let curInv=null;
+// Cambiar idioma sin perder la factura abierta
+function swapLang(){try{if(curInv)sessionStorage.setItem('autoking:reopen',JSON.stringify(curInv));localStorage.setItem('autoking:lang',localStorage.getItem('autoking:lang')==='en'?'es':'en')}catch(_){}location.reload()}
+function show(t){curInv=null;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['recibo','citas','rapida','clientes','ordenes','caja','inventario','equipo'].forEach(k=>$('#t-'+k).hidden=k!==t);$('.tabs').hidden=false;$('#invw').hidden=true;$('#invw').classList.remove('on');if(t==='clientes')list();if(t==='ordenes')ol();if(t==='citas')al();if(t==='inventario')invt();if(t==='equipo')eqList();if(t==='caja')kgate();else kOK=false}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+
+$('#fuel').oninput=e=>$('#fuelv').textContent=FU[e.target.value];
+$('#phone').onchange=()=>{const c=db.c.find(x=>dig(x.phone)===dig($('#phone').value));if(c&&!$('#name').value)$('#name').value=c.name};
+$('#plate').onchange=()=>{const p=$('#plate').value.trim().toUpperCase();$('#plate').value=p;const v=db.v.find(x=>x.plate===p);if(!v)return;
+['make','model','year'].forEach(k=>{if(!$('#'+k).value)$('#'+k).value=v[k]||''});
+const c=db.c.find(x=>x.id===v.cid);if(c){if(!$('#name').value)$('#name').value=c.name;if(!$('#phone').value)$('#phone').value=c.phone}};
+
+const svg=$('#car');
+function draw(){$('#mk').innerHTML=marks.map((m,i)=>`<g data-i="${i}"><circle cx="${m.x}" cy="${m.y}" r="11"/><text x="${m.x}" y="${m.y+4}">${i+1}</text></g>`).join('');
+$('#mc').textContent=marks.length?marks.length+' daño(s) marcado(s). Toca un número para quitarlo.':'Toca el diagrama donde haya golpes o rayones.'}
+svg.onclick=e=>{const g=e.target.closest('[data-i]');if(g){marks.splice(+g.dataset.i,1);draw();return}
+const r=svg.getBoundingClientRect();marks.push({x:Math.round((e.clientX-r.left)/r.width*160),y:Math.round((e.clientY-r.top)/r.height*300)});draw()};
+
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,560/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.5))};im.onerror=no;im.src=u})}
+function thumbs(){$('#th').innerHTML=photos.map((p,i)=>`<span class="th"><img src="${p}" alt="Foto ${i+1}"><button type="button" data-p="${i}" aria-label="Quitar foto ${i+1}">×</button></span>`).join('')}
+$('#ph').onchange=async e=>{for(const f of e.target.files){if(photos.length>=4)break;try{photos.push(await shrink(f))}catch(_){}}e.target.value='';thumbs()};
+$('#th').onclick=e=>{const b=e.target.closest('[data-p]');if(b){photos.splice(+b.dataset.p,1);thumbs()}};
+
+const cv=$('#sig'),cx=cv.getContext('2d');let dr=false;
+cx.lineWidth=3;cx.lineCap='round';cx.strokeStyle='#111';
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+cv.onpointerdown=e=>{dr=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);signed=true};
+cv.onpointermove=e=>{if(!dr)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()};
+cv.onpointerup=cv.onpointercancel=()=>{dr=false};
+$('#clr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);signed=false};
+
+function reset(){$('#f').reset();$('#fuelv').textContent=FU[4];marks=[];photos=[];draw();thumbs();cx.clearRect(0,0,cv.width,cv.height);signed=false}
+$('#f').onsubmit=async e=>{e.preventDefault();
+const g=id=>$('#'+id).value.trim(),name=g('name'),phone=g('phone'),plate=g('plate').toUpperCase();
+if(!name||!phone||!plate)return msg('Falta el nombre, el teléfono o la placa.',1);
+let c=db.c.find(x=>dig(x.phone)===dig(phone));if(!c){c={id:uid(),name,phone};db.c.push(c)}else c.name=name;
+let v=db.v.find(x=>x.plate===plate);if(!v){v={id:uid(),plate};db.v.push(v)}
+Object.assign(v,{cid:c.id,make:g('make'),model:g('model'),year:g('year')});
+const no='R-'+String(await nextNo('n')).padStart(4,'0');
+db.i.unshift({id:uid(),no,at:Date.now(),cid:c.id,vid:v.id,km:g('km'),fuel:+$('#fuel').value,sv:[...document.querySelectorAll('[name=sv]:checked')].map(x=>x.value),notes:g('notes'),fl:g('fails'),marks,photos,sig:signed?cv.toDataURL():''});
+if(!save()){db.i.shift();db.n--;return msg('La memoria de este navegador está llena. Quita fotos y guarda de nuevo.',1)}
+msg('Recibo '+no+' guardado para '+name+'.');reset()};
+
+function list(){const q=$('#q').value.trim().toLowerCase();
+const L=db.c.filter(c=>!q||(c.name+' '+c.phone+' '+db.v.filter(v=>v.cid===c.id).map(v=>[v.plate,v.make,v.model].join(' ')).join(' ')).toLowerCase().includes(q));
+$('#cl').innerHTML=L.length?L.map(c=>{const vs=db.v.filter(v=>v.cid===c.id),is=db.i.filter(i=>i.cid===c.id);
+return `<details><summary><b>${esc(c.name)}</b><span class="mut">${esc(c.phone)}${c.email?', '+esc(c.email):''}, ${vs.length} vehículo(s), ${is.length} recibo(s)</span></summary>`
++vs.map(v=>`<p class="v">${esc([v.year,v.make,v.model].filter(Boolean).join(' ')||'Vehículo')}, placa ${esc(v.plate)}</p>`).join('')
++is.map(i=>{const v=db.v.find(x=>x.id===i.vid)||{};return `<div class="rc"><b>${esc(i.no)}</b> el ${new Date(i.at).toLocaleDateString('es-US')}, placa ${esc(v.plate)}, ${esc(i.km||'sin')} km, gasolina ${FU[i.fuel]}<br>${esc(i.sv.join(', ')||'Sin servicio marcado')}${i.fl?'<br><b>Fallas:</b> '+esc(i.fl):''}${i.notes?'<br>'+esc(i.notes):''}${i.marks.length?'<br>'+i.marks.length+' daño(s) marcado(s)':''}<div class="ph">${i.photos.map(p=>`<img src="${p}" alt="Foto del recibo ${esc(i.no)}">`).join('')}</div></div>`}).join('')+'</details>'}).join('')
+:'<p class="mut">No hay clientes todavía. Guarda el primer recibo y aparecerá aquí.</p>'}
+$('#q').oninput=list;
+db.o=db.o||[];db.a=db.a||[];db.e=db.e||[];db.inv=db.inv||[];db.p=db.p||[];db.k=db.k||[];db.on=db.on||0;db.tax=db.tax==null?8.25:db.tax;db.shop=db.shop||{};
+const isE=o=>o.st==='Estimado',DOC=o=>isE(o)?'Estimado':'Factura',dno=o=>o.no.replace('OT',isE(o)?'E':'F'),vence=o=>new Date(o.at+30*864e5).toLocaleDateString('es-US'),vencido=o=>isE(o)&&Date.now()>o.at+30*864e5,estock=(o,sg)=>o.lines.forEach(l=>{if(l.inv)istock(l.inv,sg*(+l.q||0))}),ST=['Estimado','Recibido','En diagnóstico','Esperando aprobación','En trabajo','Listo','Entregado'],TP={parte:'Llanta o parte',mano:'Mano de obra',acc:'Accesorio',accm:'Instalación de accesorio'},TX={parte:1,mano:0,acc:1,accm:1},PM=['Cash','Card','Zelle','Cash App','Apple Pay','Prepagado (cita)'],PRE='Prepagado (cita)',payTxt=o=>o.paid?(o.paid.m===PRE?'Pagado previamente con la cita':'Pagado con '+o.paid.m):'Pendiente de pago',$m=n=>'$'+(+n).toFixed(2);
+let openId=null;const WP=o=>o.wp==null?'12 meses':o.wp,WL=o=>o.wl==null?'90 días':o.wl,wTxt=o=>'Garantía: partes '+(WP(o)||'sin garantía')+', mano de obra '+(WL(o)||'sin garantía')+'.',RC='Recibí conforme mi vehículo y el trabajo realizado.';const PS=['Pedido','En camino','Recibido'];
+const calc=o=>{let t=0,n=0;o.lines.forEach(l=>{const s=(+l.q||0)*(+l.p||0);TX[l.t]?t+=s:n+=s});const x=Math.round(t*db.tax)/100;return{t,n,x,tot:t+n+x}};
+var olB=0;function ol(){if(olB)return;olB=1;try{ol0()}finally{olB=0}}
+function ol0(){$('#tax').value=db.tax;$('#sdir').value=db.shop.dir||'';$('#stel').value=db.shop.tel||'';['#tax','#sdir','#stel'].forEach(x=>$(x).disabled=!isOwner());
+const pend=[];db.o.forEach(o=>(o.parts||[]).forEach(p=>{if(p.st!=='Recibido')pend.push(`<p style='margin:6px 0'><b>${esc(o.no)}</b> ${esc(p.d||'Parte sin nombre')} x${p.q}${p.prov?', '+esc(p.prov):''}: ${p.st}</p>`)}));
+$('#pp').innerHTML=pend.length?`<div class='sec'><h2>Partes por recibir (${pend.length})</h2>${pend.join('')}</div>`:'';
+$('#pi').innerHTML=db.i.filter(i=>!db.o.some(o=>o.iid===i.id)).map(i=>{const c=db.c.find(x=>x.id===i.cid)||{},v=db.v.find(x=>x.id===i.vid)||{};return `<option value='${i.id}'>${esc(i.no)}, ${esc(c.name)}, ${esc(v.plate)}</option>`}).join('')||'<option>No hay recibos pendientes</option>';
+$('#ol').innerHTML=db.o.length?db.o.map(o=>{const t=calc(o);return `<details data-o='${o.id}'${o.id===openId?' open':''}><summary><b>${esc(isE(o)?dno(o):o.no)} ${esc(o.nm||'Sin nombre')} ${esc(o.pl)}${o.iid||isE(o)?'':', venta rápida'}</b><span class='${vencido(o)?'bad':'mut'}'>${o.st}${isE(o)?(vencido(o)?', vencido el ':', válido hasta el ')+vence(o):''}${o.paid?', pagado':''}, ${$m(t.tot)}</span></summary><div class='g'><label class='f'>Cliente<input type='text' data-k='nm' value='${esc(o.nm)}'></label><label class='f'>Placa<input type='text' data-k='pl' value='${esc(o.pl)}'></label><label class='f'>Estado<select data-k='st'>${ST.map(s=>`<option${s===o.st?' selected':''}>${s}</option>`).join('')}</select></label></div><label class='f' style='margin:12px 0'>Diagnóstico<textarea data-k='diag'>${esc(o.diag)}</textarea></label>${o.iid?`<div class='g' style='margin-bottom:12px'><label class='f'>Garantía en partes<input type='text' data-k='wp' value='${esc(WP(o))}' placeholder='12 meses'></label><label class='f'>Garantía en mano de obra<input type='text' data-k='wl' value='${esc(WL(o))}' placeholder='90 días'></label></div>`:''}${o.lines.map((l,k)=>`<div class='ln' data-l='${k}'><select data-k='t'>${Object.keys(TP).map(y=>`<option value='${y}'${y===l.t?' selected':''}>${TP[y]}</option>`).join('')}</select><input class='d' type='text' data-k='d' value='${esc(l.d)}' placeholder='Descripción'><input type='number' min='0' step='1' inputmode='numeric' data-k='q' value='${l.q}' aria-label='Cantidad'><input type='number' min='0' step='0.01' inputmode='decimal' data-k='p' value='${l.p}' aria-label='Precio'><button type='button' class='btn alt' data-del='${k}'>Quitar</button></div>`).join('')}${db.inv.length?`<div class='bar' style='margin-bottom:8px'><select data-invsel aria-label='Artículo del inventario'>${iopts()}</select><button type='button' class='btn alt' data-invadd style='margin:0'>Agregar del inventario</button></div>`:''}<button type='button' class='btn alt' data-add>Agregar línea</button><h2 style='margin-top:16px'>Partes pedidas</h2>${(o.parts||[]).map((p,k)=>`<div class='ln' data-pk='${k}'><input class='d' type='text' data-k='d' value='${esc(p.d)}' placeholder='Parte (ej. filtro de aceite)'><input type='number' min='1' step='1' inputmode='numeric' data-k='q' value='${p.q}' aria-label='Cantidad'><input type='text' data-k='prov' value='${esc(p.prov)}' placeholder='Proveedor'><select data-k='st'>${PS.map(s=>`<option${s===p.st?' selected':''}>${s}</option>`).join('')}</select>${p.st==='Recibido'&&!p.add?`<button type='button' class='btn' data-padd='${k}'>Agregar al cobro</button><button type='button' class='btn alt' data-pinv='${k}' style='margin:0'>Pasar al inventario</button>`:p.add?`<span class='ok'>${p.inv?'En el inventario':'En el cobro'}</span>`:''}<button type='button' class='btn alt' data-pdel='${k}'>Quitar</button></div>`).join('')}<button type='button' class='btn alt' data-pnew>Pedir parte</button><p class='tot'>Mano de obra sin impuesto ${$m(t.n)}<br>Partes con impuesto ${$m(t.t)}<br>Impuesto (${db.tax}%) ${$m(t.x)}<br><b>Total ${$m(t.tot)}</b></p>${isE(o)?`<div class='bar'><button type='button' class='btn' data-eok>Aprobar estimado y empezar trabajo</button></div>`:o.paid?`<p class='ok'>${esc(payTxt(o))}.</p>`:(canMoney()?`<div class='bar'><select data-pm>${PM.map(p=>`<option>${p}</option>`).join('')}</select><button type='button' class='btn' data-pay>Cobrar ${$m(t.tot)}</button></div>`:`<p class='mut'>El cobro lo hace el dueño o la oficina.</p>`)}${o.st==='Entregado'?(o.ds?`<div class='sec' style='margin-top:12px'><h2>Recibí conforme</h2><img src='${o.ds}' alt='Firma de recibí conforme' style='max-width:320px;width:100%;background:#fff;border-radius:6px'><p class='mut'>Firmado el ${new Date(o.dsAt).toLocaleString('es-US')}</p><button type='button' class='btn alt' data-dsx>Firmar de nuevo</button></div>`:`<div class='sec' style='margin-top:12px'><h2>Recibí conforme</h2><p>${RC}</p><p class='bad'>Falta la firma del cliente.</p><canvas class='dsig' width='640' height='160' style='width:100%;aspect-ratio:4/1;height:auto;background:#fff;border:1px dashed var(--mut);border-radius:8px;touch-action:none;display:block'></canvas><div class='bar'><button type='button' class='btn' data-dss>Guardar firma</button><button type='button' class='btn alt' data-dsc style='margin:0'>Borrar</button></div></div>`):''}<button type='button' class='btn alt' data-inv>${isE(o)?'Ver estimado':'Ver factura'}</button></details>`}).join(''):`<p class='mut'>Todavía no hay órdenes. Crea una desde un recibo o usa venta rápida.</p>`}
+$('#ol').addEventListener('toggle',e=>{const d=e.target;if(d.open)openId=d.dataset.o;else if(openId===d.dataset.o)openId=null},true);
+$('#ol').onchange=e=>{const el=e.target,k=el.dataset.k,d=el.closest('details');if(!k||!d)return;const o=db.o.find(x=>x.id===d.dataset.o),ln=el.closest('.ln');if(ln&&ln.dataset.pk!=null){o.parts[+ln.dataset.pk][k]=k==='q'?(+el.value||1):el.value}else if(ln){const l=o.lines[+ln.dataset.l],nv=(k==='q'||k==='p')?(+el.value||0):el.value;if(k==='q'&&l.inv&&!isE(o))istock(l.inv,(+l.q||0)-nv);l[k]=nv}else{if(k==='st'&&(o.st==='Estimado')!==(el.value==='Estimado'))estock(o,el.value==='Estimado'?1:-1);o[k]=el.value}save();ol()};
+const alertDs=d=>{const p=d.querySelector('.dsig').previousElementSibling;p.textContent='Pide al cliente que firme en el recuadro.'};
+let dsd=null;const dpt=(c,e)=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+$('#ol').addEventListener('pointerdown',e=>{const c=e.target.closest('.dsig');if(!c)return;dsd=c;c.setPointerCapture(e.pointerId);const x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.strokeStyle='#111';x.beginPath();x.moveTo(...dpt(c,e));c.dataset.ok='1'});
+$('#ol').addEventListener('pointermove',e=>{if(!dsd||e.target!==dsd)return;const x=dsd.getContext('2d');x.lineTo(...dpt(dsd,e));x.stroke()});
+['pointerup','pointercancel'].forEach(t=>$('#ol').addEventListener(t,()=>{dsd=null}));
+$('#ol').onclick=e=>{const b=e.target.closest('button'),d=b&&b.closest('details'),o=d&&db.o.find(x=>x.id===d.dataset.o);if(!o)return;
+if('add' in b.dataset)o.lines.push({t:'parte',d:'',q:1,p:0});
+else if('invadd' in b.dataset){const x=ifind(d.querySelector('[data-invsel]').value);if(!x)return;o.lines.push({t:x.cat==='acc'?'acc':'parte',d:ilab(x),q:1,p:+x.price||0,inv:x.id});if(!isE(o))istock(x.id,-1)}
+else if(b.dataset.pinv!=null){const p=o.parts[+b.dataset.pinv],ex=db.inv.find(x=>x.cat==='parte'&&x.d.toLowerCase()===(p.d||'').toLowerCase());if(ex)ex.qty=(+ex.qty||0)+(+p.q||1);else db.inv.push({id:uid(),at:Date.now(),cat:'parte',d:p.d||'Parte sin nombre',size:'',cond:'',qty:+p.q||1,cost:0,price:0,min:0,prov:p.prov||''});p.add=true;p.inv=true}
+else if(b.dataset.del!=null){const l=o.lines[+b.dataset.del];if(l&&l.inv&&!isE(o))istock(l.inv,+l.q||0);o.lines.splice(+b.dataset.del,1)}
+else if('pnew' in b.dataset)(o.parts=o.parts||[]).push({d:'',q:1,prov:'',st:'Pedido',add:false});
+else if(b.dataset.pdel!=null)o.parts.splice(+b.dataset.pdel,1);
+else if(b.dataset.padd!=null){const p=o.parts[+b.dataset.padd];o.lines.push({t:'parte',d:p.d,q:p.q,p:0});p.add=true}
+else if('pay' in b.dataset)o.paid={m:d.querySelector('[data-pm]').value,at:Date.now()};
+else if('inv' in b.dataset)return inv(o);
+else if('eok' in b.dataset){estock(o,-1);o.st=o.iid?'En trabajo':'Listo'}
+else if('dsc' in b.dataset){const c=d.querySelector('.dsig');c.getContext('2d').clearRect(0,0,c.width,c.height);c.dataset.ok='';return}
+else if('dss' in b.dataset){const c=d.querySelector('.dsig');if(!c.dataset.ok){alertDs(d);return}o.ds=c.toDataURL('image/png');o.dsAt=Date.now()}
+else if('dsx' in b.dataset){o.ds='';o.dsAt=null}
+else return;
+save();ol()};
+async function mk(i,e){const nn=await nextNo('on'),c=i&&db.c.find(x=>x.id===i.cid)||{},v=i&&db.v.find(x=>x.id===i.vid)||{},o={id:uid(),no:'OT-'+String(nn).padStart(4,'0'),at:Date.now(),iid:i?i.id:null,nm:c.name||'',pl:v.plate||'',st:e?'Estimado':i?'En diagnóstico':'Listo',diag:i?'Pedido: '+(i.sv.join(', ')||'sin servicio marcado')+(i.fl?'\nFallas reportadas: '+i.fl:''):'',lines:[{t:'parte',d:'',q:1,p:0}],paid:null};db.o.unshift(o);openId=o.id;save();ol()}
+$('#nw').onclick=()=>{const i=db.i.find(x=>x.id===$('#pi').value);if(i)mk(i)};
+$('#nwe').onclick=()=>{const i=db.i.find(x=>x.id===$('#pi').value);mk(i||null,1)};
+const qm=t=>{$('#qmsg').textContent=t};
+$('#qct').onchange=()=>{$('#qtire').hidden=!$('#qct').checked};
+$('#qt').onchange=()=>{const c=db.c.find(x=>dig(x.phone)===dig($('#qt').value));if(c){if(!$('#qn').value)$('#qn').value=c.name;if(!$('#qe').value)$('#qe').value=c.email||''}};
+$('#qp').onchange=()=>{$('#qp').value=$('#qp').value.trim().toUpperCase()};
+$('#qf').onsubmit=async e=>{e.preventDefault();
+const g=id=>$('#'+id).value.trim(),name=g('qn'),phone=g('qt'),plate=g('qp').toUpperCase(),sv=[...document.querySelectorAll('[name=qs]:checked')].map(x=>x.value);
+if(!name||!phone)return qm('Falta el nombre o el teléfono.');
+if(!sv.length)return qm('Marca al menos un servicio.');
+let c=db.c.find(x=>dig(x.phone)===dig(phone));if(!c){c={id:uid(),name,phone};db.c.push(c)}else c.name=name;
+c.email=g('qe')||c.email||'';if($('#qc').checked)c.ok=1;
+let v=null;if(plate){v=db.v.find(x=>x.plate===plate);if(!v){v={id:uid(),plate,make:'',model:'',year:''};db.v.push(v)}v.cid=c.id}
+const k=(document.querySelector('[name=qk]:checked')||{}).value||'',z=g('qz'),lines=[];sv.forEach(s=>{if(s==='Change tire')lines.push({t:'parte',d:['Change tire',k,z].filter(Boolean).join(', '),q:1,p:0},{t:'mano',d:'Change tire (instalación)',q:1,p:0});else lines.push({t:s==='Valve'?'parte':'mano',d:s==='Other'?'':s,q:1,p:0})});
+const o={id:uid(),no:'OT-'+String(await nextNo('on')).padStart(4,'0'),at:Date.now(),iid:null,cid:c.id,vid:v?v.id:null,nm:name,pl:plate,st:'Listo',diag:'',lines,paid:null};
+db.o.unshift(o);openId=o.id;
+if(!save()){db.o.shift();db.on--;return qm('La memoria del navegador está llena.')}
+qm('');$('#qf').reset();$('#qtire').hidden=true;show('ordenes')};
+$('#tax').onchange=e=>{db.tax=+e.target.value||0;save();ol()};
+$('#sdir').onchange=$('#stel').onchange=()=>{db.shop={dir:$('#sdir').value.trim(),tel:$('#stel').value.trim()};save()};
+function ctx(o){const i=o.iid&&db.i.find(x=>x.id===o.iid),cid=o.cid||(i&&i.cid),vid=o.vid||(i&&i.vid),c=db.c.find(x=>x.id===cid)||{},v=db.v.find(x=>x.id===vid)||{};
+return{i,c,v,e:isE(o),doc:DOC(o),vence:vence(o),no:dno(o),fecha:new Date(o.paid?o.paid.at:o.at).toLocaleDateString('es-US'),nm:o.nm||c.name||'Cliente',pl:o.pl||v.plate||'',car:[v.year,v.make,v.model].filter(Boolean).join(' '),t:calc(o),S:db.shop||{}}}
+const TH='Gracias por su preferencia.';
+function invHtml(o,f){const x=ctx(o),t=x.t,S=x.S,rows=o.lines.filter(l=>l.d||+l.p);
+if(f===1)return `<div class='tk'><p class='tc'><b style='font-size:1.1rem'>AUTOKING HOUSTON LLC</b>${S.dir?'<br>'+esc(S.dir):''}${S.tel?'<br>Tel. '+esc(S.tel):''}</p><p>${x.doc} ${esc(x.no)}<br>${x.fecha}${x.e?'<br>Válido hasta el '+x.vence:''}<br>${esc(x.nm)}${x.pl?'<br>Placa '+esc(x.pl):''}</p><hr>${rows.map(l=>`<p class='tr'><span>${esc(l.d||TP[l.t])}<br><small>${l.q} x ${$m(l.p)}</small></span><span>${$m(l.q*l.p)}</span></p>`).join('')}<hr><p class='tr'><span>Mano de obra</span><span>${$m(t.n)}</span></p><p class='tr'><span>Partes</span><span>${$m(t.t)}</span></p><p class='tr'><span>Impuesto ${db.tax}%</span><span>${$m(t.x)}</span></p><p class='tr'><b>TOTAL</b><b>${$m(t.tot)}</b></p><hr><p class='tc'>${x.e?'Estimado válido por 30 días':esc(payTxt(o))}${o.iid?'<br>'+esc(wTxt(o)):''}<br>${TH}</p></div>`;
+return `<div class='sec'><div class='bar' style='justify-content:space-between;align-items:flex-start'><div><h2 style='font-size:1.5rem;margin:0'>AUTOKING HOUSTON LLC</h2><p class='mut'>${[S.dir,S.tel&&'Tel. '+S.tel].filter(Boolean).map(esc).join('<br>')}</p></div><div class='tot'><b>${x.doc.toUpperCase()} ${esc(x.no)}</b><br>${x.fecha}${x.e?'<br>Válido hasta el '+x.vence:'<br>Orden '+esc(o.no)}${x.i?'<br>Recibo '+esc(x.i.no):''}</div></div>
+<div class='g' style='margin:16px 0'><div><b>Cliente</b><br>${esc(x.nm)}${x.c.phone?'<br>'+esc(x.c.phone):''}${x.c.email?'<br>'+esc(x.c.email):''}</div><div><b>Vehículo</b><br>${esc(x.car||'Sin datos')}${x.pl?'<br>Placa '+esc(x.pl):''}${x.i&&x.i.km?'<br>'+esc(x.i.km)+' km':''}</div></div>
+${x.i&&x.i.fl&&!(o.diag||'').includes(x.i.fl)?`<p><b>Fallas reportadas al llegar</b><br>${esc(x.i.fl)}</p>`:''}${o.diag?`<p style='white-space:pre-line'><b>Diagnóstico</b><br>${esc(o.diag)}</p>`:''}<table class='it'><tbody>${rows.map(l=>`<tr><td>${esc(l.d||TP[l.t])}<br><span class='mut'>${TP[l.t]}${TX[l.t]?', con impuesto':''}</span></td><td>${l.q} × ${$m(l.p)}</td><td>${$m(l.q*l.p)}</td></tr>`).join('')}</tbody></table>
+<p class='tot'>Mano de obra sin impuesto ${$m(t.n)}<br>Partes y accesorios ${$m(t.t)}<br>Impuesto (${db.tax}%) ${$m(t.x)}<br><b>Total ${$m(t.tot)}</b></p><p>${x.e?'<b>Estimado válido por 30 días, hasta el '+x.vence+'.</b> Los precios pueden cambiar si el trabajo necesita partes o mano de obra adicional.':esc(payTxt(o))}</p>${o.iid?`<p><b>${esc(wTxt(o))}</b></p>`:''}<p class='mut'>La mano de obra de reparación no paga impuesto de ventas en Texas.</p>${o.ds?`<p style='margin-top:24px'>${RC}</p><img src='${o.ds}' alt='Firma' style='max-width:260px;width:100%;background:#fff;display:block'>`:''}<p style='margin-top:${o.ds?0:40}px;border-top:1px solid var(--ink);max-width:260px;padding-top:4px' class='mut'>${o.ds?'Recibí conforme, '+new Date(o.dsAt).toLocaleDateString('es-US'):x.e?'Acepto este estimado':'Firma del cliente'}</p></div>`}
+function pdf(o,f){const J=window.jspdf.jsPDF,x=ctx(o),t=x.t,S=x.S,rows=o.lines.filter(l=>l.d||+l.p),pay=isE(o)?'Estimado válido por 30 días':payTxt(o);
+if(f===1){const run=d=>{let y=7;const L=4,R=76,C=40,tx=(s,a,b,o2)=>{d.text(String(s),a,b,o2)},line=()=>{d.setLineDashPattern([1,1],0);d.line(L,y,R,y);y+=4};
+d.setFont('helvetica','bold');d.setFontSize(12.5);tx('AUTOKING HOUSTON LLC',C,y,{align:'center'});y+=5;d.setFont('helvetica','normal');d.setFontSize(8.5);
+[S.dir,S.tel&&'Tel. '+S.tel].filter(Boolean).forEach(s=>d.splitTextToSize(s,70).forEach(z=>{tx(z,C,y,{align:'center'});y+=3.8}));y+=1.5;
+d.setFontSize(9.5);[x.doc+' '+x.no,x.fecha,x.e&&'Válido hasta el '+x.vence,x.nm,x.pl&&'Placa '+x.pl].filter(Boolean).forEach(s=>{tx(s,L,y);y+=4.3});y+=.5;line();
+rows.forEach(l=>{const ds=d.splitTextToSize(l.d||TP[l.t],52);ds.forEach((z,k)=>{tx(z,L,y);if(!k)tx($m(l.q*l.p),R,y,{align:'right'});y+=4.2});d.setFontSize(8);tx(l.q+' x '+$m(l.p),L+2,y);d.setFontSize(9.5);y+=4.6});
+line();[['Mano de obra',t.n],['Partes',t.t],['Impuesto '+db.tax+'%',t.x]].forEach(([a,b])=>{tx(a,L,y);tx($m(b),R,y,{align:'right'});y+=4.3});
+d.setFont('helvetica','bold');d.setFontSize(12);tx('TOTAL',L,y+1);tx($m(t.tot),R,y+1,{align:'right'});y+=7;d.setFont('helvetica','normal');d.setFontSize(9.5);line();
+tx(pay,C,y,{align:'center'});y+=4.5;if(o.iid){d.setFontSize(8.5);d.splitTextToSize(wTxt(o),70).forEach(z=>{tx(z,C,y,{align:'center'});y+=3.8});d.setFontSize(9.5);y+=.7}tx(TH,C,y,{align:'center'});return y+6};
+const h=run(new J({unit:'mm',format:[80,600]})),d=new J({unit:'mm',format:[80,Math.max(h,60)]});run(d);return d}
+const d=new J({unit:'mm',format:'letter'}),L=18,R=198;let y=22;const tx=(s,a,b,o2)=>d.text(String(s),a,b,o2);
+d.setFont('helvetica','bold');d.setFontSize(18);tx('AUTOKING HOUSTON LLC',L,y);d.setFontSize(16);tx(x.doc.toUpperCase(),R,y,{align:'right'});
+d.setFont('helvetica','normal');d.setFontSize(10);let yl=y+6;[S.dir,S.tel&&'Tel. '+S.tel].filter(Boolean).forEach(s=>d.splitTextToSize(s,100).forEach(z=>{tx(z,L,yl);yl+=5}));
+let yr=y+6;[x.no,'Fecha: '+x.fecha,x.e?'Válido hasta: '+x.vence:'Orden: '+o.no,x.i&&'Recibo: '+x.i.no].filter(Boolean).forEach(s=>{tx(s,R,yr,{align:'right'});yr+=5});
+y=Math.max(yl,yr)+4;d.setDrawColor(180);d.line(L,y,R,y);y+=8;
+const blk=(h2,ls,X)=>{d.setFont('helvetica','bold');tx(h2,X,y);d.setFont('helvetica','normal');ls.filter(Boolean).forEach((s,k)=>tx(s,X,y+5.5*(k+1)))};
+blk('Cliente',[x.nm,x.c.phone,x.c.email],L);blk('Vehículo',[x.car||'Sin datos',x.pl&&'Placa '+x.pl,x.i&&x.i.km&&x.i.km+' km'],110);y+=26;
+if(x.i&&x.i.fl&&!(o.diag||'').includes(x.i.fl)){d.setFont('helvetica','bold');tx('Fallas reportadas al llegar',L,y);d.setFont('helvetica','normal');y+=5.5;d.splitTextToSize(x.i.fl,R-L).forEach(z=>{tx(z,L,y);y+=5});y+=4}
+if(o.diag){d.setFont('helvetica','bold');tx('Diagnóstico',L,y);d.setFont('helvetica','normal');y+=5.5;d.splitTextToSize(o.diag,R-L).forEach(z=>{tx(z,L,y);y+=5});y+=4}
+const hdr=()=>{d.setFillColor(232,235,238);d.rect(L,y-5,R-L,8,'F');d.setFont('helvetica','bold');tx('Descripción',L+2,y);tx('Tipo',105,y);tx('Cant.',145,y,{align:'right'});tx('Precio',170,y,{align:'right'});tx('Importe',R-2,y,{align:'right'});d.setFont('helvetica','normal');y+=8};hdr();
+rows.forEach(l=>{const ds=d.splitTextToSize(l.d||TP[l.t],82);if(y+ds.length*5>255){d.addPage();y=22;hdr()}
+ds.forEach((z,k)=>{tx(z,L+2,y+k*5)});tx(TP[l.t]+(TX[l.t]?' *':''),105,y);tx(String(l.q),145,y,{align:'right'});tx($m(l.p),170,y,{align:'right'});tx($m(l.q*l.p),R-2,y,{align:'right'});y+=ds.length*5+2;d.setDrawColor(220);d.line(L,y-3,R,y-3)});
+if(y>220){d.addPage();y=22}y+=4;[['Mano de obra (sin impuesto)',t.n],['Partes y accesorios *',t.t],['Impuesto '+db.tax+'%',t.x]].forEach(([a,b])=>{tx(a,160,y,{align:'right'});tx($m(b),R-2,y,{align:'right'});y+=6});
+d.setFont('helvetica','bold');d.setFontSize(13);tx('Total',160,y+1,{align:'right'});tx($m(t.tot),R-2,y+1,{align:'right'});d.setFontSize(10);y+=10;tx(pay,L,y);d.setFont('helvetica','normal');
+if(o.iid){y+=7;d.setFont('helvetica','bold');d.splitTextToSize(wTxt(o),R-L).forEach(z=>{tx(z,L,y);y+=5});d.setFont('helvetica','normal');y-=5}
+y+=7;d.setFontSize(8.5);d.setTextColor(90);tx('* Con impuesto. La mano de obra de reparación no paga impuesto de ventas en Texas.',L,y);d.setTextColor(0);d.setFontSize(10);
+y=Math.max(y+28,240);if(y>262){d.addPage();y=60}if(o.ds){tx(RC,L,y-24);try{d.addImage(o.ds,'PNG',L,y-21,75,19)}catch(_){}}d.setDrawColor(0);d.line(L,y,L+75,y);tx(o.ds?'Recibí conforme, '+new Date(o.dsAt).toLocaleDateString('es-US'):(x.e?'Acepto este estimado':'Firma del cliente'),L,y+5);tx(TH,R,y+5,{align:'right'});return d}
+function inv(o,f){f=f||(o.iid?2:1);const w=$('#invw');curInv={id:o.id,f};
+w.innerHTML=`<div class='sec np'><h2>${DOC(o)} ${esc(dno(o))}</h2><div class='chips'><label class='chip'><input type='radio' name='ff' value='1'${f===1?' checked':''}><span>1 Térmica 80 mm</span></label><label class='chip'><input type='radio' name='ff' value='2'${f===2?' checked':''}><span>2 Detallada (carta)</span></label></div></div>${invHtml(o,f)}<div class='bar np'><button class='btn' id='pr'>Descargar PDF para imprimir</button><button class='btn alt' id='bk' style='margin:0'>Volver a órdenes</button><button class='btn alt' id='lgi' style='margin:0' lang='${document.documentElement.lang==='en'?'es':'en'}'>${document.documentElement.lang==='en'?'Ver en español':'View in English'}</button><span id='pmsg' role='status' aria-live='polite'></span></div><div class='sec np'><h2>Enviar al cliente</h2><div class='g'><label class='f'>Correo<input type='text' id='sme' inputmode='email' value='${esc(ctx(o).c.email||'')}'></label><label class='f'>Teléfono para texto<input type='tel' id='smp' inputmode='tel' value='${esc(ctx(o).c.phone||'')}'></label></div><div class='bar' style='margin-top:12px'><a class='btn' id='sem' style='display:inline-flex;align-items:center;text-decoration:none'>Enviar por email</a><a class='btn' id='ssm' style='display:inline-flex;align-items:center;text-decoration:none'>Enviar por texto</a><button type='button' class='btn alt' id='ssh' style='margin:0' hidden>Compartir PDF</button></div><p class='mut' id='smm'>Se abre tu correo o tus mensajes con el recibo escrito; revisa y dale enviar.<span id='smx' hidden> Para mandar el PDF adjunto usa Compartir PDF.</span></p></div>`;
+['#t-recibo','#t-citas','#t-caja','#t-inventario','#t-rapida','#t-clientes','#t-ordenes','.tabs'].forEach(s=>$(s).hidden=true);w.hidden=false;w.classList.add('on');scrollTo(0,0);
+w.querySelectorAll('[name=ff]').forEach(r=>r.onchange=()=>inv(o,+r.value));
+const pm=(t,bad)=>{const m=$('#pmsg');m.textContent=t;m.className=bad?'bad':'ok'};
+$('#pr').onclick=()=>savePdf(()=>pdf(o,f),'Autoking Houston '+dno(o)+(f===1?' termica':'')+'.pdf',pm);
+$('#bk').onclick=()=>show('ordenes');$('#lgi').onclick=swapLang;
+const rt=rcptText(o),sub=(window.T||String)((isE(o)?'Estimado ':'Recibo ')+dno(o)+' - Autoking Houston LLC'),links=()=>{const em=$('#sme').value.trim(),n=dig($('#smp').value);$('#sem').href='mailto:'+encodeURIComponent(em).replace('%40','@')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(rt);$('#ssm').href='sms:'+(n?(n.length===10?'+1'+n:'+'+n):'')+'?&body='+encodeURIComponent(rt)};links();
+const cc=ctx(o).c,keep=()=>{const c=db.c.find(x=>x.id===cc.id);if(!c)return;const em=$('#sme').value.trim();if(em&&em!==c.email){c.email=em;save()}};
+$('#sme').oninput=$('#smp').oninput=links;$('#sem').addEventListener('click',keep);$('#ssm').addEventListener('click',keep);
+try{const fname='Autoking Houston '+dno(o)+'.pdf';if(window.jspdf&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]})){$('#ssh').hidden=false;$('#smx').hidden=false;$('#ssh').onclick=async()=>{try{const b=pdf(o,f).output('blob');await navigator.share({files:[new File([b],fname,{type:'application/pdf'})],title:sub,text:rt});keep()}catch(e){if(e&&e.name!=='AbortError')pm('No se pudo compartir el PDF.',1)}}}}catch(_){}}
+function rcptText(o){const x=ctx(o),t=x.t,S=x.S,rows=o.lines.filter(l=>l.d||+l.p);
+return ['Autoking Houston LLC',(x.e?'Estimado ':'Recibo ')+x.no+', '+x.fecha,x.e?'Válido hasta el '+x.vence:'','Cliente: '+x.nm+(x.pl?', placa '+x.pl:''),'',...rows.map(l=>(l.d||TP[l.t])+' ('+l.q+' x '+$m(l.p)+'): '+$m(l.q*l.p)),'','Mano de obra: '+$m(t.n),'Partes: '+$m(t.t),'Impuesto '+db.tax+'%: '+$m(t.x),'TOTAL: '+$m(t.tot),x.e?'Estimado válido por 30 días.':payTxt(o),o.iid?wTxt(o):'','',TH,[S.dir,S.tel&&'Tel. '+S.tel].filter(Boolean).join(' · ')].filter((v,i,a)=>v!==''||a[i-1]!=='').join('\n').trim()}
+const AS=['Pendiente','Llegó','No vino','Cancelada'],am=(t,bad)=>{const m=$('#amsg');m.textContent=t;m.className=bad?'bad':'ok'};
+const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return +x},ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const wa=a=>{const n=dig(a.ph);return 'https://wa.me/'+(n.length===10?'1'+n:n)+'?text='+encodeURIComponent((window.T||String)('Hola '+a.nm+', le recordamos su cita en Autoking Houston LLC el '+new Date(a.at).toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long'})+' a las '+new Date(a.at).toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'})+' ¡Lo esperamos!'))};
+function al(){if(!$('#ad').value)$('#ad').value=ymd(Date.now());
+const t0=day(Date.now()),row=a=>`<div class='rc' data-a='${a.id}'><b>${new Date(a.at).toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'})} ${esc(a.nm)}</b> <span class='mut'>${esc(a.ph)}${a.pl?', placa '+esc(a.pl):''}</span><br>${esc(a.sv.join(', ')||'Sin servicio marcado')}${a.notes?'<br><span class="mut">'+esc(a.notes)+'</span>':''}<div class='bar'><select data-ast aria-label='Estado de la cita'>${AS.map(s=>`<option${s===a.st?' selected':''}>${s}</option>`).join('')}</select>${a.st==='Pendiente'?`<button type='button' class='btn' data-arc>Llegó: hacer recibo</button><a class='btn alt' style='display:inline-flex;align-items:center;text-decoration:none' target='_blank' rel='noopener' href='${wa(a)}'>Recordar por WhatsApp</a>`:''}</div></div>`;
+const up=db.a.filter(a=>day(a.at)>=t0).sort((a,b)=>a.at-b.at),past=db.a.filter(a=>day(a.at)<t0).sort((a,b)=>b.at-a.at),G={};up.forEach(a=>(G[day(a.at)]=G[day(a.at)]||[]).push(a));
+$('#al').innerHTML=(up.length?Object.keys(G).map(d=>`<div class='sec'><h2>${+d===t0?'Hoy, ':''}${new Date(+d).toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long'})} (${G[d].length})</h2>${G[d].map(row).join('')}</div>`).join(''):`<p class='mut'>No hay citas próximas.</p>`)+(past.length?`<details><summary>Citas pasadas (${past.length})</summary>${past.slice(0,50).map(a=>row(a).replace('</b>',' '+new Date(a.at).toLocaleDateString('es-US')+'</b>')).join('')}</details>`:'')}
+$('#at').onchange=()=>{const c=db.c.find(x=>dig(x.phone)===dig($('#at').value));if(!c)return;if(!$('#an').value)$('#an').value=c.name;const v=db.v.find(x=>x.cid===c.id);if(v&&!$('#ap').value)$('#ap').value=v.plate};
+$('#ap').onchange=()=>{$('#ap').value=$('#ap').value.trim().toUpperCase()};
+$('#af').onsubmit=e=>{e.preventDefault();const g=id=>$('#'+id).value.trim(),nm=g('an'),ph=g('at'),d=g('ad'),h=g('ah');
+if(!nm||!ph)return am('Falta el nombre o el teléfono.',1);if(!d||!h)return am('Falta la fecha o la hora.',1);
+const at=+new Date(d+'T'+h);db.a.push({id:uid(),at,created:Date.now(),nm,ph,pl:g('ap').toUpperCase(),sv:[...document.querySelectorAll('[name=as]:checked')].map(x=>x.value),notes:g('ax'),st:'Pendiente'});
+if(!save()){db.a.pop();return am('La memoria del navegador está llena.',1)}
+$('#af').reset();$('#ad').value=d;am('Cita guardada para '+nm+'.');al()};
+$('#al').onchange=e=>{const s=e.target.closest('[data-ast]'),r=e.target.closest('[data-a]');if(!s||!r)return;const a=db.a.find(x=>x.id===r.dataset.a);if(a){a.st=s.value;save();al()}};
+$('#al').onclick=e=>{const b=e.target.closest('[data-arc]'),r=b&&b.closest('[data-a]'),a=r&&db.a.find(x=>x.id===r.dataset.a);if(!a)return;
+a.st='Llegó';save();reset();$('#phone').value=a.ph;$('#name').value=a.nm;$('#plate').value=a.pl||'';if(a.pl)$('#plate').onchange();
+document.querySelectorAll('[name=sv]').forEach(x=>x.checked=a.sv.includes(x.value));if(a.notes)$('#fails').value=a.notes;show('recibo');scrollTo(0,0);msg('Datos de la cita cargados. Revisa el vehículo y guarda el recibo.')};
+let kOK=false,kNew=false;
+async function hpin(v){v='autoking:'+v;try{const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){let h=5381;for(const c of v)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h}}
+function kgate(){const g=$('#kgate'),bd=$('#kbody');if(me){kOK=canMoney();if(!kOK){g.hidden=false;bd.hidden=true;g.innerHTML=`<h2>Caja</h2><p class='mut'>Solo el dueño y la oficina pueden ver la caja.</p>`;return}}if(kOK){g.hidden=true;bd.hidden=false;return caja()}g.hidden=false;bd.hidden=true;const make=!db.pin||kNew;
+g.innerHTML=`<h2>${make?'Crea el PIN de la caja':'Caja protegida'}</h2><p class='mut'>${make?'Solo el dueño y la oficina deben saberlo. Usa de 4 a 8 números.':'Solo dueño y oficina. Escribe el PIN para entrar.'}</p><form id='kpf2' class='bar' autocomplete='off' style='margin-top:12px'><input type='password' id='kpin' inputmode='numeric' maxlength='8' aria-label='PIN' style='max-width:200px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px'>${make?`<input type='password' id='kpin2' inputmode='numeric' maxlength='8' aria-label='Repite el PIN' placeholder='Repite el PIN' style='max-width:200px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px'>`:''}<button class='btn' type='submit'>${make?'Guardar PIN':'Entrar'}</button></form><p id='kgm' class='bad' role='status' aria-live='polite'></p>`;
+$('#kpf2').onsubmit=async e=>{e.preventDefault();const v=$('#kpin').value.trim(),gm=t=>$('#kgm').textContent=t;
+if(make){if(!/^\d{4,8}$/.test(v))return gm('El PIN debe tener de 4 a 8 números.');if(v!==$('#kpin2').value.trim())return gm('Los dos PIN no son iguales.');db.pin=await hpin(v);kNew=false;save()}
+else if(await hpin(v)!==db.pin)return gm('PIN incorrecto.');kOK=true;kgate()};setTimeout(()=>$('#kpin').focus(),0)}
+async function savePdf(mk,name,pm){if(!window.jspdf)return pm('No se pudo cargar el generador de PDF. Revisa la conexión y vuelve a abrir la app.',1);
+let dl=null;try{dl=typeof claude!=='undefined'&&await claude.use('downloads')}catch(_){}const doc=mk();
+if(!dl){try{doc.save(name);return}catch(_){return pm('Esta vista no permite descargar archivos.',1)}}
+try{await dl.save({filename:name,data:doc.output('blob')});pm('PDF listo. Ábrelo y mándalo a la impresora.')}catch(e){pm(e&&e.code==='declined'?'Descarga cancelada.':'No se pudo descargar el PDF.',1)}}
+const EM=['Cash','Card','Zelle','Cash App','Apple Pay','Cheque','Transferencia'],cm=(t,bad)=>{const m=$('#kmsg');m.textContent=t;m.className=bad?'bad':'ok'};
+function kday(){const d=$('#kd').value||ymd(Date.now());return{d,a:+new Date(d+'T00:00'),b:+new Date(d+'T00:00')+864e5}}
+function kdata(){const{d,a,b}=kday(),inn=x=>x>=a&&x<b,inc={},exp={};
+const paid=db.o.filter(o=>o.paid&&inn(o.paid.at)).map(o=>({o,t:calc(o).tot}));paid.forEach(({o,t})=>inc[o.paid.m]=(inc[o.paid.m]||0)+t);
+const ex=db.e.filter(e=>inn(e.at)).sort((x,y)=>x.at-y.at);ex.forEach(e=>exp[e.m]=(exp[e.m]||0)+(+e.amt||0));
+const tin=Object.keys(inc).filter(k=>k!==PRE).reduce((s,k)=>s+inc[k],0),tex=ex.reduce((s,e)=>s+(+e.amt||0),0);
+const ar=db.o.filter(o=>!o.paid&&!isE(o)&&calc(o).tot>0).map(o=>({o,t:calc(o).tot})).sort((x,y)=>x.o.at-y.o.at),ap=db.p.filter(p=>!p.paid).sort((x,y)=>(x.due||'9').localeCompare(y.due||'9'));
+const k=db.k.find(x=>x.id===d),fondo=k?+k.fondo||0:(+$('#kf').value||0),expCash=fondo+(inc.Cash||0)-(exp.Cash||0);
+return{d,paid,ex,inc,exp,tin,tex,ar,ap,k,fondo,expCash,tar:ar.reduce((s,x)=>s+x.t,0),tap:ap.reduce((s,p)=>s+(+p.amt||0),0)}}
+const mrow=(a,b,c)=>`<p class='tr' style='display:flex;justify-content:space-between;gap:8px;margin:6px 0'><span>${a}</span><span${c?` class='${c}'`:''}>${b}</span></p>`;
+function caja(){if(!$('#kd').value)$('#kd').value=ymd(Date.now());const D=kdata(),today=ymd(Date.now());
+$('#kin').innerHTML=(Object.keys(D.inc).length?Object.keys(D.inc).map(k=>mrow(esc(k)+(k===PRE?' <span class="mut">(cobrado antes, no entra hoy)</span>':''),$m(D.inc[k]))).join(''):'<p class="mut">Sin cobros este día.</p>')+mrow('<b>Total cobrado</b>','<b>'+$m(D.tin)+'</b>')+(D.paid.length?`<details><summary>Ver ${D.paid.length} cobro(s)</summary>${D.paid.map(({o,t})=>mrow(esc(o.no+' '+(o.nm||''))+' <span class="mut">'+esc(o.paid.m)+'</span>',$m(t))).join('')}</details>`:'');
+$('#kex').innerHTML=(D.ex.length?D.ex.map(e=>`<div class='ln' data-e='${e.id}' style='grid-template-columns:1fr auto auto;align-items:center'><span>${esc(e.d)} <span class='mut'>${esc(e.m)}${e.pid?', cuenta por pagar':''}</span></span><b>${$m(e.amt)}</b><button type='button' class='btn alt' data-edel style='margin:0'>Quitar</button></div>`).join(''):'<p class="mut">Sin egresos este día.</p>')+mrow('<b>Total egresos</b>','<b>'+$m(D.tex)+'</b>');
+$('#kar').innerHTML=(D.ar.length?D.ar.map(({o,t})=>mrow(`${esc(o.no)} ${esc(o.nm||'Sin nombre')} <span class="mut">${esc(o.st)}, ${Math.floor((Date.now()-o.at)/864e5)} día(s)</span>`,$m(t))).join(''):'<p class="mut">Nadie debe nada.</p>')+mrow('<b>Total por cobrar</b>','<b>'+$m(D.tar)+'</b>');
+$('#kap').innerHTML=(D.ap.length?D.ap.map(p=>`<div class='ln' data-p='${p.id}' style='grid-template-columns:1fr auto;align-items:center'><span><b>${esc(p.prov)}</b> ${esc(p.d)}<br><span class='${p.due&&p.due<today?'bad':'mut'}'>${p.due?'Vence '+new Date(p.due+'T12:00').toLocaleDateString('es-US')+(p.due<today?', vencida':''):'Sin fecha'}</span></span><b>${$m(p.amt)}</b><div class='bar' style='grid-column:1/-1'><select data-pm2 aria-label='Forma de pago'>${EM.map(m=>`<option>${m}</option>`).join('')}</select><button type='button' class='btn' data-ppay>Pagar</button><button type='button' class='btn alt' data-pdel2 style='margin:0'>Quitar</button></div></div>`).join(''):'<p class="mut">No hay cuentas pendientes.</p>')+mrow('<b>Total por pagar</b>','<b>'+$m(D.tap)+'</b>');
+if(D.k){$('#kf').value=D.k.fondo;$('#kc').value=D.k.counted}else if(document.activeElement!==$('#kf')&&document.activeElement!==$('#kc')){$('#kc').value=''}
+const cnt=$('#kc').value===''?null:+$('#kc').value,diff=cnt==null?null:cnt-D.expCash;
+$('#kcash').innerHTML=mrow('Fondo inicial',$m(D.fondo))+mrow('+ Cobrado en Cash',$m(D.inc.Cash||0))+mrow('− Egresos en Cash',$m(D.exp.Cash||0))+mrow('<b>Efectivo esperado</b>','<b>'+$m(D.expCash)+'</b>')+(diff==null?'':mrow('<b>Diferencia</b>','<b>'+(diff>0?'+':'')+$m(diff).replace('$-','-$')+(Math.abs(diff)<.005?' cuadra':diff>0?' sobra':' falta')+'</b>',Math.abs(diff)<.005?'ok':'bad'));
+$('#kst').innerHTML=D.k?`<p class='ok'>Caja cerrada el ${new Date(D.k.at).toLocaleString('es-US')} Puedes volver a cerrarla si corriges algo.</p>`:''}
+function kpdf(){const D=kdata(),J=window.jspdf.jsPDF,d=new J({unit:'mm',format:'letter'}),L=18,R=198;let y=20;const tx=(s,a,b,o)=>d.text(String(s),a,b,o),S=db.shop||{};
+const np=()=>{if(y>262){d.addPage();y=20}},row=(a,b,bold)=>{np();d.setFont('helvetica',bold?'bold':'normal');tx(a,L+2,y);tx(b,R,y,{align:'right'});y+=6},head=h=>{y+=4;np();d.setFont('helvetica','bold');d.setFontSize(12);tx(h,L,y);d.setFontSize(10);y+=2;d.setDrawColor(200);d.line(L,y,R,y);y+=6};
+d.setFont('helvetica','bold');d.setFontSize(16);tx('AUTOKING HOUSTON LLC',L,y);d.setFontSize(14);tx('CIERRE DE CAJA',R,y,{align:'right'});d.setFont('helvetica','normal');d.setFontSize(10);y+=6;
+tx(new Date(D.d+'T12:00').toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),R,y,{align:'right'});if(S.dir)tx(S.dir,L,y);y+=5;if(D.k)tx('Cerrada: '+new Date(D.k.at).toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}),R,y,{align:'right'});y+=2;
+head('Ingresos del día');Object.keys(D.inc).forEach(k=>row(k+(k===PRE?' (cobrado antes)':''),$m(D.inc[k])));if(!Object.keys(D.inc).length)row('Sin cobros','');row('Total cobrado',$m(D.tin),1);
+head('Egresos del día');D.ex.forEach(e=>row(d.splitTextToSize(e.d+' ('+e.m+')',140)[0],$m(e.amt)));if(!D.ex.length)row('Sin egresos','');row('Total egresos',$m(D.tex),1);
+head('Efectivo en caja');row('Fondo inicial',$m(D.fondo));row('Cobrado en Cash',$m(D.inc.Cash||0));row('Egresos en Cash','-'+$m(D.exp.Cash||0));row('Efectivo esperado',$m(D.expCash),1);
+const cnt=D.k?+D.k.counted:($('#kc').value===''?null:+$('#kc').value);if(cnt!=null){row('Efectivo contado',$m(cnt));const df=cnt-D.expCash;row('Diferencia',(df<0?'-':df>0?'+':'')+$m(Math.abs(df)),1)}
+if(D.k&&D.k.notes){y+=2;d.splitTextToSize('Notas: '+D.k.notes,R-L).forEach(z=>{np();tx(z,L+2,y);y+=5})}
+head('Cuentas por cobrar');D.ar.forEach(({o,t})=>row(o.no+' '+(o.nm||'')+' ('+o.st+')',$m(t)));if(!D.ar.length)row('Ninguna','');row('Total por cobrar',$m(D.tar),1);
+head('Cuentas por pagar');D.ap.forEach(p=>row(d.splitTextToSize(p.prov+' '+p.d+(p.due?' (vence '+new Date(p.due+'T12:00').toLocaleDateString('es-US')+')':''),140)[0],$m(p.amt)));if(!D.ap.length)row('Ninguna','');row('Total por pagar',$m(D.tap),1);
+y=Math.max(y+20,250);if(y>262){d.addPage();y=40}d.setDrawColor(0);d.line(L,y,L+70,y);tx('Entregó',L,y+5);d.line(R-70,y,R,y);tx('Recibió',R-70,y+5);return d}
+$('#kd').onchange=$('#kc').oninput=$('#kf').oninput=()=>caja();
+$('#kef').onsubmit=e=>{e.preventDefault();const dsc=$('#ked').value.trim(),amt=+$('#kea').value;if(!dsc||!(amt>0))return cm('Escribe qué se pagó y el monto.',1);
+const{d,a}=kday(),now=new Date(),at=d===ymd(now)?+now:a+12*36e5;db.e.push({id:uid(),at,d:dsc,amt,m:$('#kem').value});save();$('#kef').reset();cm('Egreso guardado.');caja()};
+$('#kpf').onsubmit=e=>{e.preventDefault();const prov=$('#kpp').value.trim(),dsc=$('#kpd').value.trim(),amt=+$('#kpa').value;if(!prov||!(amt>0))return cm('Escribe el proveedor y el monto de la cuenta por pagar.',1);
+db.p.push({id:uid(),at:Date.now(),prov,d:dsc,amt,due:$('#kpv').value,paid:null});save();$('#kpf').reset();cm('Cuenta por pagar guardada.');caja()};
+$('#t-caja').onclick=e=>{const b=e.target.closest('button');if(!b)return;const er=b.closest('[data-e]'),pr=b.closest('[data-p]');
+if('edel' in b.dataset&&er){const i=db.e.findIndex(x=>x.id===er.dataset.e),x=db.e[i];if(x&&x.pid){const p=db.p.find(y=>y.id===x.pid);if(p)p.paid=null}db.e.splice(i,1)}
+else if('pdel2' in b.dataset&&pr){db.p=db.p.filter(x=>x.id!==pr.dataset.p)}
+else if('ppay' in b.dataset&&pr){const p=db.p.find(x=>x.id===pr.dataset.p),m=pr.querySelector('[data-pm2]').value,{d,a}=kday(),now=new Date(),at=d===ymd(now)?+now:a+12*36e5;p.paid={at,m};db.e.push({id:uid(),at,d:'Pago a '+p.prov+(p.d?': '+p.d:''),amt:+p.amt,m,pid:p.id})}
+else if('kclose' in b.dataset){if($('#kc').value==='')return cm('Cuenta el efectivo y escribe cuánto hay antes de cerrar.',1);const D=kdata(),k={id:D.d,day:D.d,at:Date.now(),fondo:+$('#kf').value||0,counted:+$('#kc').value,notes:$('#kn').value.trim(),inc:D.inc,exp:D.exp,tin:D.tin,tex:D.tex,tar:D.tar,tap:D.tap};k.expected=k.fondo+(D.inc.Cash||0)-(D.exp.Cash||0);k.diff=k.counted-k.expected;
+const i=db.k.findIndex(x=>x.id===k.id);if(i<0)db.k.push(k);else db.k[i]=k;cm('Caja cerrada.')}
+else if('klock' in b.dataset){kOK=false;return kgate()}
+else if('kpin' in b.dataset){kNew=true;kOK=false;return kgate()}
+else if('kpdf' in b.dataset){const D=kday();return savePdf(kpdf,'Autoking Houston cierre '+D.d+'.pdf',cm)}
+else return;save();caja()};
+const IC={llanta:'Llanta',parte:'Parte',acc:'Accesorio'},ilab=x=>[x.cat==='llanta'?x.size:'',x.d,x.cat==='llanta'&&x.cond?x.cond:''].filter(Boolean).join(' '),ifind=id=>db.inv.find(x=>x.id===id);
+const istock=(id,delta)=>{const x=ifind(id);if(x)x.qty=(+x.qty||0)+delta};
+const iopts=()=>db.inv.slice().sort((a,b)=>ilab(a).localeCompare(ilab(b))).map(x=>`<option value='${x.id}'>${esc(ilab(x))} (${+x.qty||0} disp., ${$m(x.price||0)})</option>`).join('');
+function invt(){const q=$('#iq').value.trim().toLowerCase(),cf=$('#icf').value,low=db.inv.filter(x=>(+x.qty||0)<=(+x.min||0));
+$('#ilow').innerHTML=low.length?`<div class='sec' style='border-color:var(--warn)'><h2 class='bad'>Stock bajo (${low.length})</h2>${low.map(x=>`<p style='margin:6px 0'><b>${esc(ilab(x))}</b>: quedan ${+x.qty||0}, mínimo ${+x.min||0}</p>`).join('')}</div>`:'';
+const L=db.inv.filter(x=>(!cf||x.cat===cf)&&(!q||(ilab(x)+' '+(x.prov||'')).toLowerCase().includes(q))).sort((a,b)=>a.cat.localeCompare(b.cat)||ilab(a).localeCompare(ilab(b)));
+const val=db.inv.reduce((s,x)=>s+(+x.qty>0?+x.qty*(+x.cost||0):0),0);
+$('#isum').textContent=`${db.inv.length} artículo(s), ${db.inv.reduce((s,x)=>s+Math.max(0,+x.qty||0),0)} piezas en total, valor al costo ${$m(val)}`;
+$('#il').innerHTML=L.length?L.map(x=>`<div class='ln' data-iv='${x.id}' style='grid-template-columns:repeat(auto-fit,minmax(110px,1fr));align-items:end'><div class='d' style='min-width:0'><b>${esc(ilab(x))}</b><br><span class='mut'>${IC[x.cat]}${x.prov?', '+esc(x.prov):''}</span></div><label class='f'>Cantidad<span class='bar' style='gap:6px;flex-wrap:nowrap'><button type='button' class='btn alt' data-im style='margin:0;padding:0 14px'>−</button><b class='${(+x.qty||0)<=(+x.min||0)?'bad':''}' style='min-width:2ch;text-align:center'>${+x.qty||0}</b><button type='button' class='btn alt' data-ip style='margin:0;padding:0 14px'>+</button></span></label><label class='f'>Costo<input type='number' min='0' step='0.01' data-ik='cost' value='${x.cost||0}'></label><label class='f'>Precio<input type='number' min='0' step='0.01' data-ik='price' value='${x.price||0}'></label><label class='f'>Mínimo<input type='number' min='0' step='1' data-ik='min' value='${x.min||0}'></label><button type='button' class='btn alt' data-idel style='margin:0'>Quitar</button></div>`).join(''):`<p class='mut'>${db.inv.length?'Nada coincide con la búsqueda.':'Todavía no hay artículos. Agrega el primero arriba.'}</p>`}
+$('#icat').onchange=()=>{const t=$('#icat').value==='llanta';$('#isz').hidden=!t;$('#icd').hidden=!t};
+$('#if').onsubmit=e=>{e.preventDefault();const g=id=>$('#'+id).value.trim(),cat=g('icat'),d=g('idd'),size=cat==='llanta'?g('isize').toUpperCase():'';
+const im=(t,bad)=>{const m=$('#imsg');m.textContent=t;m.className=bad?'bad':'ok'};
+if(!d&&!size)return im(cat==='llanta'?'Escribe la medida o la marca de la llanta.':'Escribe qué es el artículo.',1);
+const cond=cat==='llanta'?(document.querySelector('[name=icond]:checked')||{}).value||'Nueva':'',ex=db.inv.find(x=>x.cat===cat&&ilab(x).toLowerCase()===ilab({cat,size,d,cond}).toLowerCase()),qty=+g('iqty')||0;
+if(ex){ex.qty=(+ex.qty||0)+qty;if(g('icost'))ex.cost=+g('icost');if(g('iprice'))ex.price=+g('iprice');im('Ya existía: se sumaron '+qty+' a '+ilab(ex)+'.')}
+else{db.inv.push({id:uid(),at:Date.now(),cat,d,size,cond,qty,cost:+g('icost')||0,price:+g('iprice')||0,min:+g('imin')||0,prov:g('iprov')});im('Artículo agregado.')}
+save();$('#if').reset();$('#icat').onchange();invt()};
+$('#iq').oninput=$('#icf').onchange=invt;
+$('#il').onchange=e=>{const el=e.target,k=el.dataset.ik,r=el.closest('[data-iv]');if(!k||!r)return;const x=ifind(r.dataset.iv);if(x){x[k]=+el.value||0;save();invt()}};
+$('#il').onclick=e=>{const b=e.target.closest('button'),r=b&&b.closest('[data-iv]');if(!r)return;const id=r.dataset.iv;
+if('im' in b.dataset)istock(id,-1);else if('ip' in b.dataset)istock(id,1);else if('idel' in b.dataset){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro? Toca otra vez';return}db.inv=db.inv.filter(x=>x.id!==id)}else return;save();invt()};
+draw();
+function refresh(){const t=(document.querySelector('[data-tab][aria-selected=true]')||{}).dataset;if(!t||!$('#invw').hidden)return;if(t.tab==='clientes')list();else if(t.tab==='inventario'&&!(document.activeElement&&document.activeElement.closest('#t-inventario')))invt();else if(t.tab==='caja'&&kOK&&!(document.activeElement&&document.activeElement.closest('#t-caja')))caja();else if(t.tab==='citas'&&!(document.activeElement&&document.activeElement.closest('#al')))al();else if(t.tab==='ordenes'&&!(document.activeElement&&document.activeElement.closest('#ol')))ol()}
+// ===== Supabase: usuarios, roles y datos compartidos =====
+const SB_URL='https://mqlxzuzzwzbotmizprde.supabase.co',SB_KEY='sb_publishable_CGuUctKPwRtIBjx1_duIOg_vQtT8Zug',SKEY='autoking:sb:syn';
+const banner=t=>{$('#cn').innerHTML=t};
+let sb=null,me=null,loaded=false;
+const ROL={dueno:'dueño',oficina:'oficina',mecanico:'mecánico'},isOwner=()=>!me||me.rol==='dueno',canMoney=()=>!me||me.rol!=='mecanico';
+// Campos de la app -> columnas. Tipo: ts (fecha en ms), num, bool, flag (1/true), date. Lo que no está aquí va a "extra".
+const MAP={
+c:{t:'clientes',f:[['name','nombre'],['phone','telefono'],['email','correo'],['ok','acepta_textos','flag']]},
+v:{t:'vehiculos',f:[['cid','cliente_id'],['year','anio'],['make','marca'],['model','modelo'],['plate','placa'],['vin','vin']]},
+inv:{t:'inventario',f:[['at','created_at','ts'],['cat','tipo'],['d','descripcion'],['size','medida'],['cond','condicion'],['qty','cantidad','num'],['cost','costo','num'],['price','precio','num'],['min','minimo','num'],['prov','proveedor']]},
+i:{t:'recepciones',f:[['no','numero'],['at','recibido_at','ts'],['cid','cliente_id'],['vid','vehiculo_id'],['km','millaje'],['fuel','gasolina'],['sv','servicios'],['fl','fallas'],['notes','notas'],['marks','danos'],['photos','fotos'],['sig','firma']]},
+a:{t:'citas',f:[['at','fecha_hora','ts'],['created','created_at','ts'],['nm','nombre_contacto'],['ph','telefono'],['pl','placa'],['sv','servicios'],['notes','notas'],['st','estado']]},
+e:{t:'egresos',m:1,f:[['at','registrado_at','ts'],['d','concepto'],['amt','monto','num'],['m','forma_pago'],['pid','cuenta_id']]},
+p:{t:'cuentas_por_pagar',m:1,f:[['at','created_at','ts'],['prov','proveedor'],['d','concepto'],['amt','monto','num'],['due','fecha_limite','date'],['paid','pago']]},
+k:{t:'cierres_caja',m:1,f:[['day','fecha'],['at','cerrado_at','ts'],['fondo','fondo_inicial','num'],['counted','efectivo_contado','num'],['expected','efectivo_esperado','num'],['diff','diferencia','num'],['notes','notas']]},
+o:{t:'ordenes',f:[['no','numero'],['at','created_at','ts'],['iid','recepcion_id'],['cid','cliente_id'],['vid','vehiculo_id'],['nm','nombre'],['pl','placa'],['st','estado'],['diag','diagnostico'],['wp','garantia_partes'],['wl','garantia_mano'],['ds','firma_entrega'],['dsAt','firma_entrega_at','ts']]}};
+const LN=[['t','tipo'],['d','descripcion'],['q','cantidad','num'],['p','precio_unitario','num'],['inv','inventario_id']],
+PT=[['d','descripcion'],['q','cantidad','num'],['prov','proveedor'],['st','estado'],['add','agregada','bool'],['inv','al_inventario','bool']];
+const ORDER=['c','v','inv','i','a','e','p','k','o'];
+const to=(v,ty)=>v==null?null:ty==='ts'?(v===''?null:new Date(+v).toISOString()):ty==='num'?(+v||0):ty==='bool'||ty==='flag'?!!v:ty==='date'?(v||null):v;
+const from=(v,ty)=>ty==='ts'?Date.parse(v):ty==='num'?+v:ty==='flag'?(v?1:undefined):v;
+function toRow(f,x,withId){const r={},ex={},keys=new Set(f.map(z=>z[0]));if(withId)r.id=x.id;
+f.forEach(([a,c,ty])=>{if(a in x)r[c]=to(x[a],ty)});for(const k in x)if(k!=='id'&&!keys.has(k)&&k!=='lines'&&k!=='parts'&&k!=='paid')ex[k]=x[k];r.extra=ex;return r}
+function fromRow(f,r,withId){const x=Object.assign({},r.extra||{});if(withId)x.id=r.id;f.forEach(([a,c,ty])=>{const v=r[c];if(v==null)return;const y=from(v,ty);if(y!==undefined)x[a]=y});return x}
+// Firma corta de cada registro para saber qué cambió desde la última vez que se guardó
+const hsh=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+s.length.toString(36)};
+let syn={};try{syn=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(_){}
+const synSave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(syn))}catch(_){}};
+const sig=(k,x)=>hsh(JSON.stringify(k==='o'&&!canMoney()?Object.assign({},x,{paid:null}):x));
+const okFor=k=>!MAP[k]||!MAP[k].m||canMoney();
+const shopSig=()=>hsh(JSON.stringify({tax:+db.tax,dir:db.shop.dir||'',tel:db.shop.tel||''}));
+
+async function nextNo(k){if(sb&&me){try{const{data,error}=await sb.rpc('siguiente_numero',{tipo:k==='n'?'recibo':'orden'});if(!error&&data){db[k]=Math.max(+db[k]||0,data);return data}}catch(_){}}return ++db[k]}
+
+async function selAll(t,q){const out=[];for(let i=0;;i+=1000){const{data,error}=await (q?q(sb.from(t)):sb.from(t).select('*')).range(i,i+999);if(error)throw error;out.push(...data);if(data.length<1000)return out}}
+async function loadK(k){
+if(k==='o'){const[os,ls,ps,pg]=await Promise.all([selAll('ordenes'),selAll('lineas_orden',q=>q.select('*').order('pos')),selAll('partes_pedidas',q=>q.select('*').order('pos')),canMoney()?selAll('pagos'):Promise.resolve([])]);
+const L={},P={},G={};ls.forEach(r=>(L[r.orden_id]=L[r.orden_id]||[]).push(fromRow(LN,r)));ps.forEach(r=>(P[r.orden_id]=P[r.orden_id]||[]).push(fromRow(PT,r)));pg.forEach(r=>G[r.orden_id]={m:r.forma_pago,at:Date.parse(r.pagado_at)});
+return os.map(r=>{const o=fromRow(MAP.o.f,r,1);o.lines=L[r.id]||[];if(P[r.id])o.parts=P[r.id];o.paid=G[r.id]||null;return o})}
+if(!okFor(k))return null;return (await selAll(MAP[k].t)).map(r=>fromRow(MAP[k].f,r,1))}
+async function loadShop(){const{data,error}=await sb.from('taller').select('*').eq('id',1).maybeSingle();if(error||!data)return;
+const dirty=syn.shop?syn.shop!==shopSig():(!data.direccion&&!data.telefono&&!!(db.shop.dir||db.shop.tel));if(!dirty){db.tax=+data.tasa_impuesto;db.shop={dir:data.direccion||'',tel:data.telefono||''};syn.shop=shopSig()}
+db.n=Math.max(+db.n||0,data.contador_recibos||0);db.on=Math.max(+db.on||0,data.contador_ordenes||0)}
+// Junta lo del servidor con lo de este aparato: gana el servidor, salvo cambios locales que todavía no se han subido
+function merge(k,rows){if(!rows)return;const loc={};(db[k]||[]).forEach(x=>loc[x.id]=x);const seen=new Set(),out=[];
+rows.forEach(r=>{seen.add(r.id);const l=loc[r.id],p=k+'/'+r.id;if(l&&syn[p]&&sig(k,l)!==syn[p]){if(k==='o'&&!canMoney())l.paid=r.paid;out.push(l)}else{out.push(r);syn[p]=sig(k,r)}});
+(db[k]||[]).forEach(l=>{const p=k+'/'+l.id;if(seen.has(l.id))return;if(syn[p])delete syn[p];else out.push(l)});
+if(k==='i'||k==='o')out.sort((a,b)=>b.at-a.at);db[k]=out}
+async function loadAll(){await loadShop();for(const k of ORDER)merge(k,await loadK(k));try{localStorage.setItem(KEY,JSON.stringify(db))}catch(_){}synSave();
+try{await sb.rpc('ajustar_contadores',{recibos:+db.n||0,ordenes:+db.on||0})}catch(_){}}
+
+let pushing=false,again=false,pushErr=null;
+async function push(){if(!sb||!me||!loaded)return;if(pushing){again=true;return}pushing=true;
+try{do{again=false;await pushAll()}while(again);if(pushErr){pushErr=null;status()}}catch(e){pushErr=e;status()}finally{pushing=false;synSave()}}
+async function pushAll(){
+if(isOwner()&&syn.shop!==shopSig()){const{error}=await sb.from('taller').update({tasa_impuesto:+db.tax||0,direccion:db.shop.dir||null,telefono:db.shop.tel||null}).eq('id',1);if(error)throw error;syn.shop=shopSig()}
+for(const k of ORDER){if(!okFor(k))continue;const ids=new Set(),ch=[];
+for(const x of db[k]||[]){ids.add(x.id);const s=sig(k,x);if(syn[k+'/'+x.id]!==s)ch.push([x,s])}
+if(k==='o'){for(const[o,s]of ch){const lines=(o.lines||[]).map(l=>toRow(LN,l)),parts=(o.parts||[]).map(p=>toRow(PT,p)),
+pago=canMoney()&&o.paid?{forma_pago:o.paid.m,pagado_at:new Date(o.paid.at||Date.now()).toISOString(),monto:calc(o).tot}:null;
+let{error}=await sb.rpc('guardar_orden',{orden:toRow(MAP.o.f,o,1),lineas:lines,partes:parts,pago});if(error)throw error;
+for(const[t,n]of[['lineas_orden',lines.length],['partes_pedidas',parts.length]]){({error}=await sb.from(t).delete().eq('orden_id',o.id).gte('pos',n));if(error)throw error}
+syn['o/'+o.id]=s}}
+else if(ch.length){const rows=ch.map(([x])=>{const r=toRow(MAP[k].f,x,1);if(k==='k'&&!r.fecha)r.fecha=x.id;return r}),G={};
+rows.forEach((r,j)=>{const g=Object.keys(r).sort().join();(G[g]=G[g]||[]).push(j)});
+for(const g in G){const{error}=await sb.from(MAP[k].t).upsert(G[g].map(j=>rows[j]));if(error)throw error;G[g].forEach(j=>syn[k+'/'+ch[j][0].id]=ch[j][1])}}
+const gone=Object.keys(syn).filter(p=>p.startsWith(k+'/')&&!ids.has(p.slice(k.length+1)));
+if(gone.length&&k!=='o'){const{error}=await sb.from(MAP[k].t).delete().in('id',gone.map(p=>p.slice(k.length+1)));if(error)throw error;gone.forEach(p=>delete syn[p])}}}
+
+function status(){if(!me)return;banner(`Conectado como <b>${esc(me.nombre)}</b> (${ROL[me.rol]||me.rol}). ${pushErr?`<span class='bad'>No se pudo guardar en la nube: ${esc(pushErr.message||'error')}. Se reintenta solo.</span>`:'Los datos se guardan en la nube.'} <button type='button' class='lk' id='out'>Salir</button>`);$('#out').onclick=logout}
+function applyRole(){const money=canMoney();document.querySelector('[data-tab=caja]').hidden=!money;document.querySelector('[data-tab=equipo]').hidden=!(me&&me.rol==='dueno');['[data-klock]','[data-kpin]'].forEach(x=>{const b=document.querySelector(x);if(b)b.hidden=!!me});
+const cur=(document.querySelector('[data-tab][aria-selected=true]')||{}).dataset;if(cur&&((cur.tab==='caja'&&!money)||(cur.tab==='equipo'&&!(me&&me.rol==='dueno'))))show('recibo')}
+let rt=null,rtT={},rtQ=new Set();
+const TK={};for(const k in MAP)TK[MAP[k].t]=k;TK.lineas_orden=TK.partes_pedidas=TK.pagos='o';
+function live(){if(rt)sb.removeChannel(rt);rt=sb.channel('autoking').on('postgres_changes',{event:'*',schema:'public'},p=>{if(p.table==='mensajes'){clearTimeout(rtT.m);rtT.m=setTimeout(loadMQ,500);return}const k=p.table==='taller'?'shop':TK[p.table];if(!k)return;rtQ.add(k);clearTimeout(rtT.x);rtT.x=setTimeout(reload,700)}).subscribe()}
+async function reload(){const ks=[...rtQ];rtQ.clear();try{for(const k of ks){if(k==='shop')await loadShop();else merge(k,await loadK(k))}synSave();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(_){}refresh()}catch(_){}}
+// Agente de citas: mensajes que el agente deja listos y alguien aprueba antes de mandar
+let MQ=[];const TIPO={confirmacion:'Confirmación de cita',recordatorio:'Recordatorio para mañana'};
+async function loadMQ(){if(!me||!canMoney()){MQ=[];return drawMQ()}const{data,error}=await sb.from('mensajes').select('*').eq('aprobado',false).order('created_at');if(!error){MQ=data||[];drawMQ()}}
+function drawMQ(){const n=MQ.length;$('#mqn').hidden=!n;$('#mqn').textContent=n;
+$('#mq').innerHTML=n?`<div class='sec'><h2>Mensajes por aprobar (${n})</h2><p class='mut'>El agente los dejó listos. Revisa el texto, cámbialo si quieres y mándalo por WhatsApp.</p>${MQ.map(x=>`<div class='rc' data-mq='${esc(x.id)}'><b>${esc(TIPO[x.tipo]||'Mensaje')}</b> <span class='mut'>para ${esc(x.destino)}</span><textarea aria-label='Texto del mensaje'>${esc(x.contenido)}</textarea><div class='bar'><a class='btn' data-mqs target='_blank' rel='noopener'>Enviar por WhatsApp</a><button type='button' class='btn alt' data-mqx>Descartar</button></div></div>`).join('')}</div>`:'';
+$('#mq').querySelectorAll('[data-mq]').forEach(r=>{const x=MQ.find(y=>y.id===r.dataset.mq),a=r.querySelector('[data-mqs]'),t=r.querySelector('textarea'),n=dig(x.destino);
+const href=()=>a.href='https://wa.me/'+(n.length===10?'1'+n:n)+'?text='+encodeURIComponent(t.value);href();t.oninput=href;
+a.onclick=async()=>{r.style.opacity=.5;MQ=MQ.filter(y=>y!==x);await sb.from('mensajes').update({contenido:t.value,aprobado:true,aprobado_por:me.id,enviado_at:new Date().toISOString()}).eq('id',x.id);drawMQ()};
+r.querySelector('[data-mqx]').onclick=async()=>{if(!confirm('¿Descartar este mensaje?'))return;MQ=MQ.filter(y=>y!==x);drawMQ();await sb.from('mensajes').delete().eq('id',x.id)}})}
+async function start(session){if(!session){me=null;loaded=false;document.body.classList.add('nl');$('#login').hidden=false;banner('Entra con tu correo y contraseña.');return}
+const{data,error}=await sb.from('usuarios').select('nombre,rol,activo').eq('id',session.user.id).maybeSingle();
+if(error||!data||!data.activo){document.body.classList.add('nl');$('#login').hidden=false;$('#lmsg').textContent=error?'No se pudo conectar: '+error.message:'Tu correo entró, pero todavía no tienes permiso en el taller. Pídele al dueño que te agregue.';banner('Entra con tu correo y contraseña.');await sb.auth.signOut();return}
+me={id:session.user.id,nombre:data.nombre,rol:data.rol};banner('Cargando datos…');
+try{await loadAll()}catch(e){banner(`<span class='bad'>No se pudieron cargar los datos: ${esc(e.message||'error')}</span>`)}
+loaded=true;document.body.classList.remove('nl');$('#login').hidden=true;applyRole();status();live();push();loadMQ();
+const cur=(document.querySelector('[data-tab][aria-selected=true]')||{}).dataset;show(cur?cur.tab:'recibo');
+try{const r=JSON.parse(sessionStorage.getItem('autoking:reopen')||'null');sessionStorage.removeItem('autoking:reopen');const o=r&&db.o.find(x=>x.id===r.id);if(o)inv(o,r.f)}catch(_){}}
+async function logout(){try{await sb.auth.signOut()}catch(_){}if(rt)sb.removeChannel(rt);rt=null;me=null;loaded=false;
+// Al salir se borra la copia local, así otra persona en este aparato no ve nada
+db={c:[],v:[],i:[],o:[],a:[],e:[],inv:[],p:[],k:[],n:0,on:0,tax:8.25,shop:{}};syn={};try{localStorage.removeItem(KEY);localStorage.removeItem(SKEY)}catch(_){}
+start(null)}
+$('#login').onsubmit=async e=>{e.preventDefault();document.querySelectorAll('#login .pw input').forEach(i=>i.type='password');$('#lbt').disabled=true;$('#lmsg').textContent='';
+const{data,error}=await sb.auth.signInWithPassword({email:$('#lem').value.trim(),password:$('#lpw').value});$('#lbt').disabled=false;
+if(error){$('#lmsg').textContent=/invalid/i.test(error.message)?'Correo o contraseña incorrectos.':'No se pudo entrar: '+error.message;return}$('#lpw').value='';start(data.session)};
+setInterval(()=>{if(pushErr)push()},30000);addEventListener('online',()=>push());
+if(!window.supabase){banner("<span class='bad'>No se pudo cargar la conexión con la nube. Revisa el internet y vuelve a abrir la app.</span>")}
+else{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+sb.auth.getSession().then(({data})=>start(data.session));
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'&&me)logout();if(ev==='PASSWORD_RECOVERY')setTimeout(newPw,300)})}
+// Recuperar contraseña: Supabase manda un correo. Si trae código, se escribe aquí; si trae enlace, al abrirlo la app pide la contraseña nueva.
+// Ojito para ver la contraseña
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYEX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.7.7 5.1 1.6M22 12s-3.6 7-10 7c-2 0-3.7-.7-5.1-1.6"/><path d="M3 3l18 18"/></svg>';
+document.querySelectorAll('#login input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.replaceWith(w);w.appendChild(i);const b=document.createElement('button');b.type='button';w.appendChild(b);
+const set=on=>{i.type=on?'text':'password';b.innerHTML=on?EYEX:EYE;b.setAttribute('aria-label',(window.T||String)(on?'Ocultar contraseña':'Mostrar contraseña'));b.setAttribute('aria-pressed',on)};set(false);
+b.onclick=e=>{e.preventDefault();set(i.type==='password');i.focus()}});
+const T_=s=>(window.T||String)(s),rmsg=(t,ok)=>{$('#lmsg').textContent=T_(t);$('#lmsg').className=ok?'ok':'bad'};
+async function newPw(){const p=prompt(T_('Escribe tu contraseña nueva (mínimo 6 letras o números).'));if(!p)return;const{error}=await sb.auth.updateUser({password:p});alert(T_(error?'No se pudo cambiar la contraseña. Pide otro correo.':'Contraseña cambiada. Ya puedes usar la nueva.'))}
+$('#lfg').onclick=async()=>{const em=$('#lem').value.trim();if(!sb)return;if(!em)return rmsg('Escribe tu correo arriba y vuelve a tocar aquí.');
+$('#lfg').disabled=true;rmsg('Enviando el correo…',1);const red=/^https:/.test(location.origin)&&!/claude|usercontent|sandbox/.test(location.host)?location.origin+location.pathname:undefined;
+let error=null;try{const r=await Promise.race([sb.auth.resetPasswordForEmail(em,red?{redirectTo:red}:undefined),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),20000))]);error=r.error}catch(e){error=e}$('#lfg').disabled=false;
+if(error&&error.message==='timeout')return rmsg('El servidor no contestó. Revisa el internet y vuelve a intentar.');
+if(error)return rmsg(/rate|seconds|limit/i.test(error.message)?'Ya mandamos un correo hace poco. Espera un minuto y vuelve a intentar.':'No se pudo mandar el correo: '+error.message);
+$('#lmsg').textContent=document.documentElement.lang==='en'?'We sent an email to '+em+'.':'Te mandamos un correo a '+em+'.';$('#lmsg').className='ok';$('#rsti').textContent=T_('Revisa tu correo (también en spam). Si trae un código, escríbelo aquí con tu contraseña nueva. Si trae un enlace, ábrelo y la app te pedirá la contraseña nueva.');$('#rst').hidden=false};
+$('#rstb').onclick=async()=>{const em=$('#lem').value.trim(),c=$('#rstc').value.replace(/\s/g,''),p=$('#rstp').value;
+if(!em||!c)return rmsg('Falta el correo o el código.');if(p.length<6)return rmsg('La contraseña nueva debe tener al menos 6 letras o números.');
+$('#rstb').disabled=true;const v=await sb.auth.verifyOtp({email:em,token:c,type:'recovery'});
+if(v.error){$('#rstb').disabled=false;return rmsg('El código no sirve o ya venció. Pide otro correo.')}
+const u=await sb.auth.updateUser({password:p});$('#rstb').disabled=false;if(u.error)return rmsg('No se pudo cambiar la contraseña: '+u.error.message);
+$('#rst').hidden=true;$('#rstc').value='';$('#rstp').value='';rmsg('Contraseña cambiada.',1);start(v.data.session)};
+
+// ===== Equipo: el dueño agrega empleados y les da permiso (función "equipo" en Supabase) =====
+let EQ=[];const EQR={dueno:'Dueño',oficina:'Oficina',mecanico:'Mecánico o ayudante'};
+async function eqCall(b){const{data,error}=await sb.functions.invoke('equipo',{body:b});if(error){let m=error.message;try{const j=await error.context.json();if(j&&j.error)m=j.error}catch(_){}throw new Error(m)}return data}
+async function eqList(){if(!me||me.rol!=='dueno')return;try{EQ=(await eqCall({accion:'listar'})).usuarios||[];eqDraw()}catch(e){$('#eql').innerHTML=`<p class='bad'>${esc(T_('No se pudo cargar el equipo:'))} ${esc(e.message)}</p>`}}
+function eqDraw(){$('#eql').innerHTML=EQ.length?EQ.map(u=>`<div class='eq' data-eq='${esc(u.id)}'><div><b>${esc(u.nombre)}</b>${u.yo?` <span class='tag'>${esc(T_('Tú'))}</span>`:''}${u.activo?'':` <span class='tag bad'>${esc(T_('Sin acceso'))}</span>`}<br><span class='mut'>${esc(u.correo||'')} · ${esc(T_(u.ultimo?'Última vez: ':'Todavía no entra'))}${u.ultimo?esc(new Date(u.ultimo).toLocaleString('es-US',{dateStyle:'medium',timeStyle:'short'})):''}</span></div>
+<select aria-label='${esc(T_('Puesto'))}' data-eqr ${u.yo?'disabled':''}>${Object.keys(EQR).map(r=>`<option value='${r}' ${r===u.rol?'selected':''}>${esc(T_(EQR[r]))}</option>`).join('')}</select>
+<button type='button' class='btn alt' data-eqp>${esc(T_('Nueva contraseña'))}</button>${u.yo?'':`<button type='button' class='btn alt' data-eqa>${esc(T_(u.activo?'Quitar acceso':'Devolver acceso'))}</button>`}</div>`).join(''):`<p class='mut'>${esc(T_('Todavía no hay nadie.'))}</p>`}
+$('#eql').onchange=async e=>{const s=e.target.closest('[data-eqr]'),r=s&&s.closest('[data-eq]');if(!r)return;s.disabled=true;try{await eqCall({accion:'cambiar',id:r.dataset.eq,rol:s.value})}catch(x){alert(x.message)}eqList()};
+$('#eql').onclick=async e=>{const b=e.target.closest('button'),r=b&&b.closest('[data-eq]');if(!r)return;const u=EQ.find(x=>x.id===r.dataset.eq);if(!u)return;
+if('eqp' in b.dataset){const p=prompt(T_('Contraseña nueva para')+' '+u.nombre+' '+T_('(mínimo 6 letras o números):'));if(!p)return;if(p.length<6)return alert(T_('La contraseña nueva debe tener al menos 6 letras o números.'));b.disabled=true;try{await eqCall({accion:'clave',id:u.id,clave:p});alert(T_('Listo. Dale la contraseña nueva en persona.'))}catch(x){alert(x.message)}b.disabled=false;return}
+if('eqa' in b.dataset){if(u.activo&&!confirm(T_('¿Quitarle el acceso a')+' '+u.nombre+'? '+T_('Ya no podrá entrar. Sus registros se quedan.')))return;b.disabled=true;try{await eqCall({accion:'cambiar',id:u.id,activo:!u.activo})}catch(x){alert(x.message)}eqList()}};
+$('#eqf').onsubmit=async e=>{e.preventDefault();const m=$('#eqm');m.className='';m.textContent=T_('Agregando…');$('#eqb').disabled=true;
+try{await eqCall({accion:'crear',nombre:$('#eqn').value,correo:$('#eqc').value,clave:$('#eqp').value,rol:$('#eqr').value});m.className='ok';m.textContent=T_('Listo. Ya puede entrar con ese correo y contraseña.');$('#eqf').reset();eqList()}
+catch(x){m.className='bad';m.textContent=x.message}$('#eqb').disabled=false};
+// ===== App instalable (celular y computadora) =====
+if('serviceWorker' in navigator&&/^https:/.test(location.protocol)&&!/claude|usercontent|sandbox/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
+(()=>{let ev=null;const box=$('#inst'),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;let off=false;try{off=localStorage.getItem('autoking:inst')==='no'}catch(_){}
+if(st||off||/claude|usercontent|sandbox/.test(location.host))return;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+$('#instx').onclick=()=>{box.hidden=true;try{localStorage.setItem('autoking:inst','no')}catch(_){}};
+if(ios){$('#insttx').textContent=T_('Para instalarla en el iPhone: abre esta página en Safari, toca el botón Compartir (el cuadrito con flecha) y luego "Agregar a inicio".');$('#instb').hidden=true;box.hidden=false;return}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false});
+$('#instb').onclick=async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;box.hidden=true};
+addEventListener('appinstalled',()=>{box.hidden=true})})();
+</script>
+<script>
+// Idioma: español (por defecto) o inglés. Los datos se guardan siempre en español; solo cambia lo que se ve, se imprime o se envía.
+(()=>{let L='es';try{L=localStorage.getItem('autoking:lang')||'es'}catch(_){}
+const btn=document.getElementById('lang');if(btn){btn.textContent=L==='en'?'Español':'English';btn.onclick=swapLang}
+document.documentElement.lang=L;window.T=s=>s;if(L!=='en')return;
+const D={
+'Equipo':'Team','Agregar persona al equipo':'Add a person to the team','Escribe su correo y una contraseña para que entre. Después dale la contraseña en persona. Puede cambiarla con "¿Olvidaste tu contraseña?".':'Type their email and a password to sign in. Then give them the password in person. They can change it with "Forgot your password?".',
+'Nombre':'Name','Contraseña para entrar':'Sign-in password','Puesto':'Role','Mecánico o ayudante':'Mechanic or helper','Oficina':'Office','Dueño':'Owner','Agregar':'Add','Agregando…':'Adding…',
+'Mecánico o ayudante:':'Mechanic or helper:','recibe vehículos, citas, órdenes, inventario y clientes. No ve la caja ni los cobros.':'check-in, appointments, orders, inventory and customers. Does not see the register or payments.',
+'Oficina:':'Office:','todo lo anterior, más caja, cobros y mensajes.':'all of the above, plus register, payments and messages.','Dueño:':'Owner:','todo, más este equipo y los datos del taller.':'everything, plus this team and shop settings.',
+'Cargando…':'Loading…','Tú':'You','Sin acceso':'No access','Última vez: ':'Last seen: ','Todavía no entra':'Has not signed in yet','Nueva contraseña':'New password','Quitar acceso':'Remove access','Devolver acceso':'Give access back','Todavía no hay nadie.':'Nobody yet.',
+'No se pudo cargar el equipo:':'Could not load the team:','Contraseña nueva para':'New password for','(mínimo 6 letras o números):':'(at least 6 characters):','Listo. Dale la contraseña nueva en persona.':'Done. Give them the new password in person.',
+'¿Quitarle el acceso a':'Remove access for','Ya no podrá entrar. Sus registros se quedan.':'They will not be able to sign in. Their records stay.','Listo. Ya puede entrar con ese correo y contraseña.':'Done. They can sign in with that email and password.',
+'Instala la app en este aparato para abrirla con un toque, como cualquier otra app.':'Install the app on this device to open it with one tap, like any other app.','Instalar app':'Install app','Ahora no':'Not now',
+'Para instalarla en el iPhone: abre esta página en Safari, toca el botón Compartir (el cuadrito con flecha) y luego "Agregar a inicio".':'To install it on iPhone: open this page in Safari, tap Share (the square with an arrow), then "Add to Home Screen".',
+'Conectando…':'Connecting…','Entrar':'Sign in','Correo':'Email','Contraseña':'Password','Salir':'Sign out','Cargando datos…':'Loading data…',
+'Entra con tu correo y contraseña.':'Sign in with your email and password.','¿Olvidaste tu contraseña?':'Forgot your password?','Código del correo':'Code from the email','Contraseña nueva':'New password','Cambiar contraseña':'Change password',
+'Escribe tu correo arriba y vuelve a tocar aquí.':'Type your email above and tap here again.','Ya mandamos un correo hace poco. Espera un minuto y vuelve a intentar.':'We just sent an email. Wait a minute and try again.',
+'Revisa tu correo (también en spam). Si trae un código, escríbelo aquí con tu contraseña nueva. Si trae un enlace, ábrelo y la app te pedirá la contraseña nueva.':'Check your email (and spam). If it has a code, type it here with your new password. If it has a link, open it and the app will ask for your new password.',
+'Falta el correo o el código.':'Email or code is missing.','La contraseña nueva debe tener al menos 6 letras o números.':'The new password must have at least 6 characters.','El código no sirve o ya venció. Pide otro correo.':'The code is wrong or expired. Request another email.',
+'Contraseña cambiada.':'Password changed.','Mostrar contraseña':'Show password','Ocultar contraseña':'Hide password','Enviando el correo…':'Sending the email…','El servidor no contestó. Revisa el internet y vuelve a intentar.':'The server did not answer. Check your internet and try again.','Escribe tu contraseña nueva (mínimo 6 letras o números).':'Type your new password (at least 6 characters).','No se pudo cambiar la contraseña. Pide otro correo.':'Could not change the password. Request another email.','Contraseña cambiada. Ya puedes usar la nueva.':'Password changed. You can use the new one now.','Correo o contraseña incorrectos.':'Wrong email or password.',
+'Tu correo entró, pero todavía no tienes permiso en el taller. Pídele al dueño que te agregue.':'Your email signed in, but you don\'t have access to the shop yet. Ask the owner to add you.',
+'Los datos se guardan en la nube.':'Data is saved in the cloud.','Modo local: los datos se guardan solo en este dispositivo.':'Local mode: data is saved on this device only.',
+'Recibir vehículo':'Vehicle check-in','Citas':'Appointments','Venta rápida':'Quick sale','Órdenes y facturas':'Orders & invoices','Inventario':'Inventory','Caja':'Cash register','Clientes':'Customers',
+'Cliente':'Customer','Teléfono':'Phone','Nombre del cliente':'Customer name','Vehículo':'Vehicle','Placa':'Plate','Placas':'Plates','Año':'Year','Marca':'Make','Modelo':'Model','Kilometraje':'Mileage','Gasolina:':'Fuel:',
+'Vacío':'Empty','Lleno':'Full','Servicios que pide el cliente':'Services the customer requests','Llantas nuevas':'New tires','Llantas usadas':'Used tires','Alineación':'Alignment','Balanceo':'Balancing','Parche':'Patch','Diagnóstico':'Diagnosis','Otro':'Other','Cambio de aceite':'Oil change',
+'Estado del vehículo al recibirlo':'Vehicle condition at check-in','Toca el diagrama donde haya golpes o rayones.':'Tap the diagram where there are dents or scratches.','Notas del estado':'Condition notes',
+'Diagrama del vehículo visto desde arriba. Toca para marcar daños.':'Top view of the vehicle. Tap to mark damage.','Rayón en puerta derecha, llanta trasera desgastada…':'Scratch on right door, worn rear tire…',
+'Fallas que presenta el vehículo':'Problems the vehicle has','Lo que el cliente reporta al llegar':'What the customer reports at arrival','Ruido al frenar, vibra el volante en carretera, luz de check engine encendida…':'Noise when braking, steering wheel shakes on the highway, check engine light on…',
+'Fotos (hasta 4)':'Photos (up to 4)','Agregar foto':'Add photo','Firma del cliente':'Customer signature','Borrar firma':'Clear signature','Guardar recibo':'Save check-in',
+'Falta el nombre, el teléfono o la placa.':'Name, phone or plate is missing.','La memoria de este navegador está llena. Quita fotos y guarda de nuevo.':'This browser\'s storage is full. Remove photos and save again.','La memoria del navegador está llena.':'The browser\'s storage is full.',
+'Nombre':'Name','Email':'Email','Servicio':'Service','Llanta':'Tire','Medida':'Size','El cliente acepta recibir recordatorios por mensaje':'Customer agrees to receive text reminders','Crear venta':'Create sale',
+'Falta el nombre o el teléfono.':'Name or phone is missing.','Marca al menos un servicio.':'Select at least one service.',
+'Nueva orden de trabajo':'New work order','Crear orden':'Create order','Crear estimado':'Create estimate','El estimado puede salir de un recibo o hacerse sin recibo. Vale 30 días.':'An estimate can come from a check-in or be made without one. Valid for 30 days.',
+'Recibo pendiente':'Pending check-in','No hay recibos pendientes':'No pending check-ins',
+'Impuesto sobre partes y accesorios (%)':'Tax on parts and accessories (%)','La mano de obra de reparación no paga impuesto de ventas en Texas. Confirma la tasa con tu contador.':'Repair labor is not subject to sales tax in Texas. Confirm the rate with your accountant.',
+'Dirección del taller (sale en la factura)':'Shop address (shown on invoice)','Teléfono del taller':'Shop phone',
+'Nueva cita':'New appointment','Fecha':'Date','Hora':'Time','Notas':'Notes','Guardar cita':'Save appointment','Medida de llanta, ruido al frenar…':'Tire size, noise when braking…','Falta la fecha o la hora.':'Date or time is missing.',
+'Pendiente':'Pending','Llegó':'Arrived','No vino':'No-show','Cancelada':'Canceled','Llegó: hacer recibo':'Arrived: check in','Recordar por WhatsApp':'Remind on WhatsApp','Estado de la cita':'Appointment status','Sin servicio marcado':'No service selected',
+'No hay citas próximas.':'No upcoming appointments.','Datos de la cita cargados. Revisa el vehículo y guarda el recibo.':'Appointment loaded. Check the vehicle and save the check-in.',
+'El agente los dejó listos. Revisa el texto, cámbialo si quieres y mándalo por WhatsApp.':'The agent prepared them. Review the text, edit it if you want, and send it on WhatsApp.','Enviar por WhatsApp':'Send on WhatsApp','Descartar':'Discard','Confirmación de cita':'Appointment confirmation','Recordatorio para mañana':'Reminder for tomorrow','Texto del mensaje':'Message text','¿Descartar este mensaje?':'Discard this message?',
+'Estado':'Status','Estimado':'Estimate','Recibido':'Received','En diagnóstico':'Diagnosing','Esperando aprobación':'Waiting for approval','En trabajo':'In progress','Listo':'Ready','Entregado':'Delivered',
+'Llanta o parte':'Tire or part','Mano de obra':'Labor','Accesorio':'Accessory','Instalación de accesorio':'Accessory installation','Quitar':'Remove','Descripción':'Description','Precio':'Price','Cantidad':'Quantity','Artículo del inventario':'Inventory item',
+'Agregar del inventario':'Add from inventory','Agregar línea':'Add line','Partes pedidas':'Ordered parts','Pedir parte':'Order part','Parte (ej. filtro de aceite)':'Part (e.g. oil filter)','Proveedor':'Supplier','Pedido':'Ordered','En camino':'On the way',
+'Agregar al cobro':'Add to bill','Pasar al inventario':'Move to inventory','En el cobro':'On the bill','En el inventario':'In inventory','Parte sin nombre':'Unnamed part','Sin nombre':'No name',
+'Ver factura':'View invoice','Ver estimado':'View estimate','Aprobar estimado y empezar trabajo':'Approve estimate and start work','Cobrar':'Charge','El cobro lo hace el dueño o la oficina.':'Charging is done by the owner or the office.',
+'Garantía en partes':'Parts warranty','Garantía en mano de obra':'Labor warranty','12 meses':'12 months','90 días':'90 days','6 meses':'6 months','sin garantía':'no warranty',
+'Recibí conforme':'Received in good order','Recibí conforme mi vehículo y el trabajo realizado.':'I received my vehicle and the work done in good order.','Falta la firma del cliente.':'Customer signature is missing.','Guardar firma':'Save signature','Borrar':'Clear','Firmar de nuevo':'Sign again','Firma de recibí conforme':'Delivery signature','Pide al cliente que firme en el recuadro.':'Ask the customer to sign in the box.',
+'Todavía no hay órdenes. Crea una desde un recibo o usa venta rápida.':'No orders yet. Create one from a check-in or use quick sale.',
+'Prepagado (cita)':'Prepaid (appointment)','Efectivo':'Cash','Tarjeta':'Card','Cheque':'Check','Transferencia':'Bank transfer','Pendiente de pago':'Payment pending','Pagado previamente con la cita':'Prepaid with the appointment','Pagado previamente con la cita.':'Prepaid with the appointment.',
+'Factura':'Invoice','1 Térmica 80 mm':'1 Thermal 80 mm','2 Detallada (carta)':'2 Detailed (letter)','Descargar PDF para imprimir':'Download PDF to print','Volver a órdenes':'Back to orders',
+'Enviar al cliente':'Send to customer','Teléfono para texto':'Phone for text','Enviar por email':'Send by email','Enviar por texto':'Send by text','Compartir PDF':'Share PDF',
+'Se abre tu correo o tus mensajes con el recibo escrito; revisa y dale enviar.':'Your email or messages app opens with the receipt written in; review it and tap send.','Para mandar el PDF adjunto usa Compartir PDF.':'To send the PDF attached, use Share PDF.',
+'PDF listo. Ábrelo y mándalo a la impresora.':'PDF ready. Open it and send it to the printer.','No se pudo compartir el PDF.':'Could not share the PDF.','No se pudo descargar el PDF.':'Could not download the PDF.','Descarga cancelada.':'Download canceled.','Esta vista no permite descargar archivos.':'This view can\'t download files.','No se pudo cargar el generador de PDF. Revisa la conexión y vuelve a abrir la app.':'Could not load the PDF tool. Check the connection and reopen the app.',
+'Gracias por su preferencia.':'Thank you for your business.','Fallas reportadas al llegar':'Problems reported at arrival','Sin datos':'No data','Acepto este estimado':'I accept this estimate','Estimado válido por 30 días':'Estimate valid for 30 days','Estimado válido por 30 días.':'Estimate valid for 30 days.',
+'Los precios pueden cambiar si el trabajo necesita partes o mano de obra adicional.':'Prices may change if the job needs additional parts or labor.','La mano de obra de reparación no paga impuesto de ventas en Texas.':'Repair labor is not subject to sales tax in Texas.',
+'* Con impuesto. La mano de obra de reparación no paga impuesto de ventas en Texas.':'* Taxed. Repair labor is not subject to sales tax in Texas.',
+'FACTURA':'INVOICE','ESTIMADO':'ESTIMATE','TOTAL':'TOTAL','Total':'Total','Tipo':'Type','Cant.':'Qty','Importe':'Amount','Partes':'Parts','Partes y accesorios':'Parts and accessories','Partes y accesorios *':'Parts and accessories *','Mano de obra (sin impuesto)':'Labor (no tax)','Mano de obra sin impuesto':'Labor, no tax','Partes con impuesto':'Taxed parts',
+'Agregar al inventario':'Add to inventory','Parte':'Part','Marca o descripción':'Brand or description','Costo c/u':'Unit cost','Precio de venta c/u':'Unit sale price','Mínimo en stock':'Minimum stock','Nueva':'New','Usada':'Used','Guardar artículo':'Save item',
+'Buscar por medida, marca o proveedor':'Search by size, brand or supplier','Todos':'All','Llantas':'Tires','Accesorios':'Accessories','Costo':'Cost','Mínimo':'Minimum','Michelin Defender, filtro de aceite…':'Michelin Defender, oil filter…',
+'Artículo agregado.':'Item added.','Escribe la medida o la marca de la llanta.':'Enter the tire size or brand.','Escribe qué es el artículo.':'Enter what the item is.','Todavía no hay artículos. Agrega el primero arriba.':'No items yet. Add the first one above.','Nada coincide con la búsqueda.':'Nothing matches the search.','¿Seguro? Toca otra vez':'Sure? Tap again',
+'Día':'Day','Ingresos del día':'Today\'s income','Egresos del día':'Today\'s expenses','Qué se pagó':'What was paid','Monto':'Amount','Forma de pago':'Payment method','Agregar egreso':'Add expense','Comida, gasolina, llantas usadas…':'Food, gas, used tires…',
+'Cuentas por cobrar':'Accounts receivable','Órdenes con saldo que todavía no se cobran.':'Orders with a balance not yet collected.','Cuentas por pagar':'Accounts payable','Concepto':'Item','Vence':'Due','Agregar cuenta':'Add bill','Factura de llantas, renta…':'Tire invoice, rent…',
+'Cierre de caja':'Daily close','Fondo inicial en efectivo':'Starting cash','Efectivo contado al cierre':'Cash counted at close','Notas del cierre':'Closing notes','Faltante por cambio, retiro del dueño…':'Short from change, owner withdrawal…','Cerrar caja':'Close register','Descargar reporte PDF':'Download PDF report','Bloquear caja':'Lock register','Cambiar PIN':'Change PIN',
+'Sin cobros este día.':'No payments this day.','Sin egresos este día.':'No expenses this day.','Nadie debe nada.':'Nobody owes anything.','No hay cuentas pendientes.':'No pending bills.','Total cobrado':'Total collected','Total egresos':'Total expenses','Total por cobrar':'Total receivable','Total por pagar':'Total payable',
+'Pagar':'Pay','Fondo inicial':'Starting cash','+ Cobrado en Cash':'+ Collected in Cash','− Egresos en Cash':'− Cash expenses','Efectivo esperado':'Expected cash','Diferencia':'Difference','Efectivo contado':'Cash counted','Cobrado en Cash':'Collected in Cash','Egresos en Cash':'Cash expenses','Efectivo en caja':'Cash in register',
+'(cobrado antes, no entra hoy)':'(collected earlier, not counted today)','Sin fecha':'No date','cuenta por pagar':'bill payment','Ninguna':'None','Sin cobros':'No payments','Sin egresos':'No expenses','CIERRE DE CAJA':'DAILY CLOSE','Entregó':'Handed over','Recibió':'Received by',
+'Caja cerrada.':'Register closed.','Egreso guardado.':'Expense saved.','Cuenta por pagar guardada.':'Bill saved.','Escribe qué se pagó y el monto.':'Enter what was paid and the amount.','Escribe el proveedor y el monto de la cuenta por pagar.':'Enter the supplier and amount of the bill.','Cuenta el efectivo y escribe cuánto hay antes de cerrar.':'Count the cash and enter the amount before closing.',
+'Crea el PIN de la caja':'Create the register PIN','Caja protegida':'Register locked','Solo el dueño y la oficina deben saberlo. Usa de 4 a 8 números.':'Only the owner and the office should know it. Use 4 to 8 digits.','Solo dueño y oficina. Escribe el PIN para entrar.':'Owner and office only. Enter the PIN.','Guardar PIN':'Save PIN','Repite el PIN':'Repeat the PIN','El PIN debe tener de 4 a 8 números.':'The PIN must have 4 to 8 digits.','Los dos PIN no son iguales.':'The two PINs don\'t match.','PIN incorrecto.':'Wrong PIN.','Solo el dueño y la oficina pueden ver la caja.':'Only the owner and the office can see the register.',
+'Buscar por nombre, teléfono, placa o modelo':'Search by name, phone, plate or model','No hay clientes todavía. Guarda el primer recibo y aparecerá aquí.':'No customers yet. Save the first check-in and it will show up here.','Fallas:':'Problems:',
+'Citas pasadas':'Past appointments','Partes por recibir':'Parts to receive','Stock bajo':'Low stock','Mensajes por aprobar':'Messages to approve','pagado':'paid','cobrado antes':'collected earlier','Dueño':'Owner','Oficina':'Office','Mecánico':'Mechanic','dueño':'owner','oficina':'office','mecánico':'mechanic'};
+const R=[
+[/^(.*) \((\d+)\)$/,(m,a,n)=>t(a)+' ('+n+')'],
+[/^(.*) , venta rápida$|^(.*), venta rápida$/,(m,a,b)=>(a||b)+', quick sale'],
+[/^(.*) (Nueva|Usada)$/,(m,a,b)=>a+' '+(b==='Nueva'?'New':'Used')],
+[/^vencido el (.+)$/,'expired on $1'],[/^válido hasta el (.+)$/,'valid until $1'],
+[/^Hoy, (.*)$/,(m,a)=>'Today, '+a],
+[/^Recibo (\S+) guardado para (.+)\.$/,'Check-in $1 saved for $2.'],
+[/^Cita guardada para (.+)\.$/,'Appointment saved for $1.'],
+[/^Pagado con (.+?)(\.?)$/,(m,a,p)=>'Paid with '+t(a)+p],
+[/^Factura (\S+)$/,'Invoice $1'],[/^Estimado (\S+)$/,'Estimate $1'],[/^FACTURA (\S+)$/,'INVOICE $1'],[/^ESTIMADO (\S+)$/,'ESTIMATE $1'],
+[/^Orden:? (\S+)$/,(m,a)=>'Order'+(m.includes(':')?':':'')+' '+a],[/^Recibo:? (\S+)$/,(m,a)=>'Check-in'+(m.includes(':')?':':'')+' '+a],[/^Fecha: (.+)$/,'Date: $1'],
+[/^Válido hasta:? (?:el )?(.+)$/,'Valid until $1'],[/^Estimado válido por 30 días, hasta el (.+)\.$/,'Estimate valid for 30 days, until $1.'],
+[/^Placa (.+)$/,'Plate $1'],[/^Tel\. (.+)$/,'Phone $1'],[/^Impuesto \((.+)\)(.*)$/,'Tax ($1)$2'],[/^Impuesto (\S+%)(:?)(.*)$/,'Tax $1$2$3'],
+[/^Garantía: partes (.+), mano de obra (.+)\.$/,(m,a,b)=>'Warranty: parts '+t(a)+', labor '+t(b)+'.'],
+[/^Recibí conforme, (.+)$/,'Received in good order, $1'],[/^Firmado el (.+)$/,'Signed on $1'],
+[/^Recibo (\S+), (.+)$/,'Receipt $1, $2'],[/^Estimado (\S+), (.+)$/,'Estimate $1, $2'],[/^Cliente: (.+?)(?:, placa (.+))?$/,(m,a,b)=>'Customer: '+a+(b?', plate '+b:'')],
+[/^Mano de obra: (.+)$/,'Labor: $1'],[/^Partes: (.+)$/,'Parts: $1'],[/^TOTAL: (.+)$/,'TOTAL: $1'],
+[/^(.+) \((\d+) x (\$[\d.,]+)\): (\$[\d.,]+)$/,(m,a,q,p,s)=>t(a)+' ('+q+' x '+p+'): '+s],
+[/^(.+), con impuesto$/,(m,a)=>t(a)+', taxed'],[/^(.+) \*$/,(m,a)=>t(a)+' *'],
+[/^Mano de obra sin impuesto (.+)$/,'Labor, no tax $1'],[/^Partes con impuesto (.+)$/,'Taxed parts $1'],[/^Partes y accesorios (\$.+)$/,'Parts and accessories $1'],[/^Total (\$.+)$/,'Total $1'],[/^Cobrar (.+)$/,'Charge $1'],
+[/^, (vencido|válido hasta) el (.+)$/,(m,a,b)=>(a==='vencido'?', expired on ':', valid until ')+b],
+[/^el (\S+), placa (.*?), (.*?) km, gasolina (.+)$/,(m,d,p,k,f)=>'on '+d+', plate '+p+', '+k+' km, fuel '+t(f)],
+[/^(\d+) daño\(s\) marcado\(s\)(\. Toca un número para quitarlo\.)?$/,(m,n,x)=>n+' damage mark(s)'+(x?'. Tap a number to remove it.':'')],
+[/^(.+), (\d+) vehículo\(s\), (\d+) recibo\(s\)$/,'$1, $2 vehicle(s), $3 check-in(s)'],[/^(.+), placa (.+)$/,(m,a,b)=>t(a)+', plate '+b],
+[/^Ver (\d+) cobro\(s\)$/,'See $1 payment(s)'],[/^(\d+) artículo\(s\), (\d+) piezas en total, valor al costo (.+)$/,'$1 item(s), $2 pieces in total, value at cost $3'],
+[/^: quedan (\d+), mínimo (\d+)$/,': $1 left, minimum $2'],[/^(.*)\((\d+) disp\., (.+)\)$/,'$1($2 avail., $3)'],[/^(.+) x(\d+): (.+)$/,(m,a,q,s)=>a+' x'+q+': '+t(s)],
+[/^Vence (.+?)(, vencida)?$/,(m,a,b)=>'Due '+a+(b?', overdue':'')],[/^(.+) \(vence (.+)\)$/,'$1 (due $2)'],[/^Pago a (.+)$/,'Payment to $1'],
+[/^Caja cerrada el (.+?)\.? Puedes volver a cerrarla si corriges algo\.$/,'Register closed on $1. You can close it again if you fix something.'],[/^Caja cerrada el (.+)$/,'Register closed on $1'],
+[/^(.*) (cuadra|sobra|falta)$/,(m,a,b)=>a+' '+({cuadra:'balanced',sobra:'over',falta:'short'})[b]],
+[/^Ya existía: se sumaron (\d+) a (.+)\.$/,'Already existed: added $1 to $2.'],
+[/^para (.+)$/,'to $1'],[/^Conectado como$/,'Signed in as'],[/^\((.+)\)\. (.+)$/,(m,a,b)=>'('+t(a)+'). '+t(b)],
+[/^No se pudo (?:conectar|entrar|cargar los datos): ?(.*)$/,'Could not connect: $1'],[/^No se pudo guardar en la nube: (.+)\. Se reintenta solo\.$/,'Could not save to the cloud: $1. It retries on its own.'],
+[/^Hola (.+), le recordamos su cita en Autoking Houston LLC el (.+) a las (.+) ¡Lo esperamos!$/,'Hi $1, this is a reminder of your appointment at Autoking Houston LLC on $2 at $3. See you then!'],
+[/^(Recibo|Estimado) (\S+) - Autoking Houston LLC$/,(m,a,n)=>(a==='Recibo'?'Receipt ':'Estimate ')+n+' - Autoking Houston LLC'],
+[/^Pedido: (.*)$/,(m,a)=>'Requested: '+a.split(', ').map(t).join(', ')],[/^Fallas reportadas: (.*)$/,'Reported problems: $1'],
+[/^(.+) \((.+)\)$/,(m,a,b)=>t(a)+' ('+t(b)+')'],
+];
+function t(s){if(s==null)return s;const k=String(s);if(!k.trim())return k;const lead=k.match(/^\s*/)[0],tail=k.match(/\s*$/)[0],c=k.trim();
+let r=D[c];if(r==null){for(const[re,to]of R){if(re.test(c)){const x=c.replace(re,to);if(x!==c){r=x;break}}}}
+if(r==null&&c.includes(', ')){const p=c.split(', '),q=p.map(x=>t(x));if(q.some((x,i)=>x!==p[i]))r=q.join(', ')}
+if(r==null&&c.includes('\n'))r=c.split('\n').map(t).join('\n');
+return r==null?k:lead+r+tail}
+window.T=t;
+// Fechas en inglés
+for(const f of['toLocaleDateString','toLocaleTimeString','toLocaleString']){const o=Date.prototype[f];Date.prototype[f]=function(l,...a){return o.call(this,l==='es-US'?'en-US':l,...a)}}
+// Avisos
+const oc=window.confirm;window.confirm=m=>oc(t(m));
+// PDF: traducir lo que se escribe
+if(window.jspdf){const J=window.jspdf.jsPDF;window.jspdf.jsPDF=function(...a){const d=new J(...a),tx=d.text.bind(d),sp=d.splitTextToSize.bind(d);d.text=(x,...r)=>tx(Array.isArray(x)?x.map(t):t(x),...r);d.splitTextToSize=(x,...r)=>sp(t(x),...r);return d}}
+// Recibo en texto (email y mensajes)
+if(typeof rcptText==='function'){const o=rcptText;rcptText=x=>o(x).split('\n').map(t).join('\n')}
+// Pantalla
+const skip=n=>{const p=n.parentElement;return !p||p.closest('script,style,textarea,[contenteditable],#lang,#lgi')};
+function node(n){if(n.nodeType===3){if(skip(n))return;const p=n.parentElement;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);const v=t(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+if(n.nodeType!==1||n.closest('script,style,#lang,#lgi'))return;for(const a of['placeholder','aria-label','title']){const v=n.getAttribute(a);if(v){const w=t(v);if(w!==v)n.setAttribute(a,w)}}
+const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let c;while(c=w.nextNode()){if(c.nodeType===3)node(c);else if(c.nodeType===1)for(const a of['placeholder','aria-label','title']){const v=c.getAttribute(a);if(v){const x=t(v);if(x!==v)c.setAttribute(a,x)}}}}
+node(document.body);document.title='Autoking Houston LLC';
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')node(m.target);else if(m.type==='attributes')node(m.target);else m.addedNodes.forEach(node)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+})();
+</script></body></html>
