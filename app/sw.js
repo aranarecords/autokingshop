@@ -1,7 +1,7 @@
 // Autoking Taller: deja la app lista para abrir aunque el internet falle un momento.
 // Siempre busca la versión nueva primero; si no hay internet, usa la última guardada.
 // Los datos (Supabase) nunca se guardan aquí: van directo a la nube.
-const C = 'autoking-app-v1';
+const C = 'autoking-app-v2';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
