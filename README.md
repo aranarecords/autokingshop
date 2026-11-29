@@ -1,6 +1,8 @@
-# Autoking Houston LLC: sitio web
+# Autoking Houston LLC: sitio web y app del taller
 
-Página pública de autokinghouston.com. `index.html` es una sola página (sin build).
-Cloudflare Pages la publica sola en cada cambio a `main`.
+- `index.html`: página pública de autokinghouston.com (una sola página, sin build).
+- `app/`: app del taller para el equipo, en autokinghouston.com/app/ (instalable en celular y computadora).
 
-Última revisión: 29 nov 2026 (conexión con Cloudflare).
+Cloudflare publica todo solo en cada cambio a `main`.
+
+Última revisión: 29 nov 2026 (app del taller en /app).
