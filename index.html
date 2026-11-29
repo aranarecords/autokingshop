@@ -482,8 +482,8 @@ function render(){
   $('#sv').value=[...$('#sv').options].some(o=>o.value===cur)?cur:'sv:'+C.services[0].id;
   $('#o-zelle').hidden=!C.zelle;$('#o-cash').hidden=!C.cashapp;payUI()}
 function pick(){const v=$('#sv').value,[k,id]=v.split(':');if(k==='sp'){const s=C.specials.find(x=>x.id===id);return s&&{name:'Especial: '+s.t,show:X('Especial: ','Special: ')+spT(s),sp:1,amt:+s.price||0}}if(k==='sv'){const s=C.services.find(x=>x.id===id);return s&&{name:s.n,show:svT(s,1),amt:+s.pre||0}}return{name:'Otro',show:X('Otro','Other'),amt:0}}
-/* Pago con tarjeta (Stripe). Se prende cuando las funciones de Supabase estén listas; ?tarjeta=1 lo prende para probar. */
-const TARJETA=false||/[?&]tarjeta=1\b/.test(location.search),PAGO_URL=SB_URL+'/functions/v1/crear-pago',DESC=10;
+/* Pago con tarjeta (Stripe). Prendido desde el 29 nov 2026 (el dueño lo aprobó). Sale solo en servicios con monto para apartar. */
+const TARJETA=true,PAGO_URL=SB_URL+'/functions/v1/crear-pago',DESC=10;
 const cardAmt=p=>p.sp?Math.round(p.amt*(100-DESC))/100:p.amt;
 function payUI(){const p=pick()||{amt:0},can=p.amt>0&&(C.zelle||C.cashapp||TARJETA);$('#o-card').hidden=!TARJETA;$('#pay').hidden=!can;if(!can){const r=document.querySelector('[name=pm][value=""]');r.checked=true;$('#payi').hidden=true;return}
   $('#payt').textContent=(p.sp?X('Paga el especial por adelantado: ','Prepay the special: '):X('Aparta tu cita pagando ','Reserve your appointment by paying '))+money(p.amt)+X(' (opcional)',' (optional)');
