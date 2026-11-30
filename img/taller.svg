@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Mecánico de Autoking frente a un carro levantado en el lift">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#dfe6f0"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd6e1"/><stop offset="1" stop-color="#b9c2cf"/></linearGradient>
+ <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3141b"/><stop offset=".45" stop-color="#e03131"/><stop offset="1" stop-color="#9e1016"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4252"/><stop offset=".55" stop-color="#232a36"/><stop offset="1" stop-color="#151a22"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc4ee"/><stop offset="1" stop-color="#4d6f9c"/></linearGradient>
+ <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#aab4c2"/><stop offset="1" stop-color="#e9edf2"/></linearGradient>
+ <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16367a"/><stop offset="1" stop-color="#0a2252"/></linearGradient>
+ <radialGradient id="light" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- wall & floor -->
+<rect width="800" height="600" fill="url(#wall)"/>
+<g stroke="#d3dbe7" stroke-width="2">
+ <path d="M0 120H800M0 240H800M0 360H800"/>
+ <path d="M200 0V470M400 0V470M600 0V470"/>
+</g>
+<rect x="60" y="40" width="240" height="120" rx="8" fill="#fff" opacity=".7"/><rect x="500" y="40" width="240" height="120" rx="8" fill="#fff" opacity=".7"/>
+<path d="M60 100H300M180 40V160M500 100H740M620 40V160" stroke="#dfe6f0" stroke-width="4"/>
+<rect y="470" width="800" height="130" fill="url(#floor)"/>
+<path d="M0 470H800" stroke="#aeb8c6" stroke-width="3"/>
+<path d="M40 560L120 500M680 500L760 560" stroke="#f5b700" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+<ellipse cx="400" cy="0" rx="380" ry="320" fill="url(#light)"/>
+<!-- tool chest left -->
+<g transform="translate(20 370)">
+ <rect width="90" height="110" rx="6" fill="#d62828"/><rect y="0" width="90" height="10" rx="4" fill="#9e1016"/>
+ <g fill="#9e1016"><rect x="8" y="20" width="74" height="18" rx="3"/><rect x="8" y="44" width="74" height="18" rx="3"/><rect x="8" y="68" width="74" height="30" rx="3"/></g>
+ <g fill="#e9edf2"><rect x="33" y="27" width="24" height="4" rx="2"/><rect x="33" y="51" width="24" height="4" rx="2"/><rect x="33" y="80" width="24" height="4" rx="2"/></g>
+</g>
+<!-- tire stack right -->
+<g transform="translate(700 400)">
+ <ellipse cx="40" cy="78" rx="44" ry="8" fill="#000" opacity=".15"/>
+ <rect x="0" y="50" width="80" height="26" rx="12" fill="#1b1f27"/><rect x="0" y="24" width="80" height="26" rx="12" fill="#232833"/><rect x="0" y="-2" width="80" height="26" rx="12" fill="#1b1f27"/>
+ <path d="M8 4v14M18 4v14M28 4v14M38 4v14M48 4v14M58 4v14M68 4v14M8 30v14M18 30v14M28 30v14M38 30v14M48 30v14M58 30v14M68 30v14M8 56v14M18 56v14M28 56v14M38 56v14M48 56v14M58 56v14M68 56v14" stroke="#3a4252" stroke-width="3"/>
+</g>
+<!-- lift posts -->
+<ellipse cx="400" cy="532" rx="330" ry="16" fill="#000" opacity=".12"/>
+<g>
+ <rect x="112" y="90" width="40" height="440" rx="4" fill="url(#post)"/><rect x="648" y="90" width="40" height="440" rx="4" fill="url(#post)"/>
+ <rect x="104" y="520" width="56" height="14" rx="3" fill="#7a0b10"/><rect x="640" y="520" width="56" height="14" rx="3" fill="#7a0b10"/>
+ <rect x="106" y="84" width="52" height="12" rx="3" fill="#7a0b10"/><rect x="642" y="84" width="52" height="12" rx="3" fill="#7a0b10"/>
+ <path d="M152 90H648" stroke="#7a0b10" stroke-width="8"/>
+ <rect x="104" y="250" width="58" height="40" rx="5" fill="#3a4252"/><rect x="638" y="250" width="58" height="40" rx="5" fill="#3a4252"/>
+ <path d="M160 274L238 266M640 274L568 266" stroke="#5a6475" stroke-width="12" stroke-linecap="round"/>
+ <rect x="224" y="258" width="34" height="10" rx="3" fill="#f5b700"/><rect x="552" y="258" width="34" height="10" rx="3" fill="#f5b700"/>
+ <g fill="#f5b700"><rect x="118" y="300" width="28" height="6"/><rect x="118" y="314" width="28" height="6"/><rect x="654" y="300" width="28" height="6"/><rect x="654" y="314" width="28" height="6"/></g>
+</g>
+<!-- car (lifted) -->
+<g>
+ <ellipse cx="400" cy="262" rx="210" ry="8" fill="#000" opacity=".18"/>
+ <path d="M188 246 L188 222 Q190 202 214 197 L300 188 Q332 156 372 146 L472 144 Q514 146 548 182 L604 192 Q622 198 624 218 L624 246 Q624 256 614 256 L198 256 Q188 256 188 246 Z" fill="url(#body)"/>
+ <path d="M318 187 Q342 163 374 157 L440 156 L440 187 Z" fill="url(#glass)"/>
+ <path d="M452 156 L472 156 Q502 159 530 187 L452 187 Z" fill="url(#glass)"/>
+ <path d="M200 214 H612" stroke="#d62828" stroke-width="4"/>
+ <path d="M446 158V250" stroke="#151a22" stroke-width="3"/>
+ <rect x="604" y="202" width="18" height="8" rx="3" fill="#ffe08a"/><rect x="190" y="204" width="14" height="8" rx="3" fill="#d62828"/>
+ <rect x="400" y="198" width="22" height="5" rx="2" fill="#aab4c2"/><rect x="480" y="198" width="22" height="5" rx="2" fill="#aab4c2"/>
+ <!-- wheel arches -->
+ <path d="M224 256 a42 42 0 0 1 84 0Z" fill="#0d1117"/><path d="M498 256 a42 42 0 0 1 84 0Z" fill="#0d1117"/>
+ <!-- wheels hanging -->
+ <g transform="translate(266 268)"><circle r="38" fill="#141820"/><circle r="36" fill="none" stroke="#2a3140" stroke-width="5" stroke-dasharray="6 5"/><circle r="23" fill="url(#chrome)"/><g stroke="#6b7586" stroke-width="5" stroke-linecap="round"><path d="M0-6V-20M5.7 1.9L19 6.2M3.5 4.9L11.8 16.2M-3.5 4.9L-11.8 16.2M-5.7 1.9L-19 6.2"/></g><circle r="6" fill="#d62828"/></g>
+ <g transform="translate(540 268)"><circle r="38" fill="#141820"/><circle r="36" fill="none" stroke="#2a3140" stroke-width="5" stroke-dasharray="6 5"/><circle r="23" fill="url(#chrome)"/><g stroke="#6b7586" stroke-width="5" stroke-linecap="round"><path d="M0-6V-20M5.7 1.9L19 6.2M3.5 4.9L11.8 16.2M-3.5 4.9L-11.8 16.2M-5.7 1.9L-19 6.2"/></g><circle r="6" fill="#d62828"/></g>
+</g>
+<!-- mechanic -->
+<g>
+ <ellipse cx="400" cy="534" rx="62" ry="9" fill="#000" opacity=".2"/>
+ <!-- legs -->
+ <path d="M372 440 L370 522 L396 522 L399 452 Z" fill="url(#suit)"/>
+ <path d="M428 440 L430 522 L404 522 L401 452 Z" fill="url(#suit)"/>
+ <path d="M364 520 h34 a4 4 0 0 1 4 4 v8 h-42 v-6 a6 6 0 0 1 4-6Z" fill="#1b1f27"/>
+ <path d="M436 520 h-34 a4 4 0 0 0 -4 4 v8 h42 v-6 a6 6 0 0 0 -4-6Z" fill="#1b1f27"/>
+ <!-- torso -->
+ <path d="M362 372 Q366 356 384 352 L416 352 Q434 356 438 372 L436 448 L364 448 Z" fill="url(#suit)"/>
+ <rect x="364" y="420" width="72" height="9" fill="#1b1f27"/><rect x="394" y="419" width="12" height="11" rx="2" fill="#aab4c2"/>
+ <path d="M385 352 L400 372 L415 352" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round"/>
+ <rect x="410" y="382" width="20" height="12" rx="2" fill="#fff"/><rect x="413" y="386" width="14" height="4" rx="1" fill="#d62828"/>
+ <!-- left arm down -->
+ <path d="M364 368 Q350 400 352 438" stroke="url(#suit)" stroke-width="18" stroke-linecap="round" fill="none"/>
+ <circle cx="352" cy="444" r="9" fill="#a8693f"/>
+ <!-- right arm raised with wrench -->
+ <path d="M434 368 Q462 352 468 318" stroke="#16367a" stroke-width="18" stroke-linecap="round" fill="none"/>
+ <g transform="translate(470 302) rotate(-22) scale(.62)">
+  <rect x="-6" y="-58" width="12" height="70" rx="5" fill="url(#chrome)" stroke="#6b7586" stroke-width="1.5"/>
+  <path d="M-15 -76 a17 17 0 1 1 30 0 l-7 8 h-5 v-12 h-6 v12 h-5z" fill="url(#chrome)" stroke="#6b7586" stroke-width="1.5"/>
+ </g>
+ <circle cx="469" cy="309" r="10" fill="#a8693f"/>
+ <!-- head -->
+ <rect x="392" y="336" width="16" height="16" rx="4" fill="#94593a"/>
+ <circle cx="400" cy="322" r="22" fill="#a8693f"/>
+ <path d="M378 316 Q380 294 400 293 Q421 294 422 316 Z" fill="#d62828"/>
+ <path d="M396 312 h36 a4 4 0 0 1 0 8 h-36Z" fill="#9e1016"/>
+ <circle cx="396" cy="292" r="3.5" fill="#f5b700"/>
+ <circle cx="394" cy="324" r="2.4" fill="#2a1a12"/><circle cx="408" cy="324" r="2.4" fill="#2a1a12"/>
+ <path d="M393 333 Q401 339 409 333" stroke="#2a1a12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</g>
+</svg>
