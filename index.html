@@ -224,6 +224,41 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mut);font
 .pm-logos{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .pm-logos img{display:block;width:76px;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12))}
 .pm-nota{color:var(--mut);max-width:60ch}
+
+/* Mecánica: fondo claro, taller al centro y servicios alrededor */
+.sec-me{--panel:#fff;--ink:#14213d;--mut:#55627a;--line:#dfe5ee;background:radial-gradient(900px 520px at 50% 52%,#ffffff 0%,#f1f4f9 55%,#e3e9f2 100%);color:var(--ink);overflow:hidden}
+.sec-me .kick{color:var(--red)}
+.mx-stage{display:grid;gap:18px;margin-top:26px}
+.mx-art{margin:0;position:relative;order:-1}
+.mx-art img{position:relative;display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 60px -30px rgba(10,34,82,.45),0 0 0 6px #fff}
+.mx-ring{position:absolute;inset:-6% -4%;border-radius:50%;background:radial-gradient(closest-side,rgba(245,183,0,.35),rgba(214,40,40,.12) 60%,transparent 75%);filter:blur(10px)}
+.mx-col{display:grid;gap:14px;align-content:center}
+.mx-it{position:relative;display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 14px 30px -22px rgba(10,34,82,.5);transition:transform .2s ease,box-shadow .2s ease}
+.mx-it:hover{transform:translateY(-3px);box-shadow:0 20px 36px -22px rgba(10,34,82,.6)}
+.mx-it::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
+.mx-ic{width:58px;height:58px;border-radius:14px;background:#1b1e25;color:#ffa000;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.mx-ic svg{width:36px;height:36px;filter:drop-shadow(0 0 4px rgba(255,160,0,.45))}
+.mx-tx h3{font-size:1.3rem;margin:2px 0 4px}
+.mx-tx p{color:var(--mut);font-size:.98rem}
+.mx-bt{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.mx-more{background:none;border:0;padding:6px 2px;font:700 .95rem/1 var(--body);color:var(--red);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mx-s{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;align-items:center;padding:12px 14px;grid-template-columns:48px 1fr}
+.mx-s .mx-ic{width:48px;height:48px;border-radius:12px}.mx-s .mx-ic svg{width:30px;height:30px}
+.mx-s b{display:block;font:800 1.2rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.mx-s .mx-tx span{display:block;color:var(--red);font-weight:600;font-size:.9rem;margin-top:4px}
+.mx-s:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
+.mx-h{font:700 .85rem/1 var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin:0 0 -2px}
+.mx-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.sec-me .btn.ghost{color:var(--ink);border-color:var(--ink);background:transparent}
+@media (min-width:1000px){
+  .mx-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,.9fr);gap:26px;align-items:center}
+  .mx-art{order:0}
+  .mx-l .mx-it::after,.mx-r .mx-it::after{content:"";position:absolute;top:50%;width:26px;border-top:2px dashed #b8c2d3}
+  .mx-l .mx-it::after{right:-27px}.mx-r .mx-it::after{left:-27px}
+  .mx-l .mx-it:nth-child(2){transform:translateX(-14px)}.mx-l .mx-it:nth-child(2):hover{transform:translate(-14px,-3px)}
+  .mx-r .mx-h{margin-left:4px}
+}
+@media (prefers-reduced-motion:no-preference){.mx-art img{animation:mxf 6s ease-in-out infinite}@keyframes mxf{50%{transform:translateY(-6px)}}}
 /* Íconos estilo luces del tablero */
 .svc .ic,.sec-me .svc .ic,.svc.hl .ic{width:58px;height:58px;border-radius:14px;background:#1b1e25;color:#ffa000;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -8px rgba(0,0,0,.6)}
 .svc .ic svg{width:36px;height:36px;filter:drop-shadow(0 0 4px rgba(255,160,0,.45))}
@@ -280,16 +315,22 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mut);font
 <section id="mecanica" class="sec-me"><div class="w">
   <div class="shead"><span class="kick" aria-hidden="true">02</span><h2>Mecánica</h2></div>
   <p class="lead">Mecánica general con equipo computarizado. Si no ves lo que necesitas, escríbelo en tu cita.</p>
-  <div class="grid" id="svm"></div>
+  <div class="mx-stage">
+    <div class="mx-col mx-l" id="svm"></div>
+    <figure class="mx-art"><div class="mx-ring" aria-hidden="true"></div><img src="/img/taller.svg" width="800" height="600" alt="Mecánico de Autoking con su herramienta frente a un carro levantado en el lift"></figure>
+    <div class="mx-col mx-r" id="svm2"></div>
+  </div>
+  <div class="mx-cta"><a class="btn" href="#cita">Pide tu cita</a></div>
 </div></section>
 
 <section class="care" id="aldia"><div class="w">
   <h2>Mantén tu carro al día</h2>
-  <p class="lead">Tres servicios baratos que te ahorran mucho dinero. Toca cada uno para ver por qué importa y cada cuándo hacerlo.</p>
+  <p class="lead">Los cuatro servicios que más nos piden. Son baratos y te ahorran mucho dinero. Toca cada uno para ver por qué importa y cada cuándo hacerlo.</p>
   <div class="tabsb" role="tablist" aria-label="Mantenimiento">
     <button type="button" role="tab" id="tb-al" aria-controls="pn-al" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Alineación</button>
     <button type="button" role="tab" id="tb-ba" aria-controls="pn-ba" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18h18M12 18 7 9h10z"/><circle cx="12" cy="6" r="2"/></svg>Balanceo</button>
     <button type="button" role="tab" id="tb-ac" aria-controls="pn-ac" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Cambio de aceite</button>
+    <button type="button" role="tab" id="tb-fr" aria-controls="pn-fr" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M5 4.6a10 10 0 0 0 0 14.8M19 4.6a10 10 0 0 1 0 14.8"/></svg>Frenos</button>
   </div>
   <div class="pnl" role="tabpanel" id="pn-al" aria-labelledby="tb-al">
     <p class="big">Una mala alineación se come tus llantas</p>
@@ -317,6 +358,15 @@ footer{border-top:1px solid var(--line);padding-block:22px;color:var(--mut);font
       <div><b>Señales</b><ul><li>Se prende la luz de aceite o de servicio</li><li>El aceite se ve negro o espeso</li><li>El motor suena más fuerte o huele a quemado</li></ul></div>
     </div>
     <a class="btn sm" href="#cita" data-pick="sv:aceite" style="justify-self:start">Pide tu cambio de aceite</a>
+  </div>
+  <div class="pnl" role="tabpanel" id="pn-fr" aria-labelledby="tb-fr" hidden>
+    <p class="big">Frenos a tiempo, carro seguro</p>
+    <p>Las balatas se gastan con cada frenada. Cambiarlas a tiempo es un trabajo barato; si esperas a que rechinen, el metal se come los discos y la reparación cuesta mucho más.</p>
+    <div class="facts">
+      <div><b>Cada cuándo</b>Revísalos cada 10,000 a 12,000 millas o cada vez que cambias llantas. Las balatas suelen durar de 25,000 a 60,000 millas, según cómo manejes.</div>
+      <div><b>Señales</b><ul><li>Rechinan o truenan al frenar</li><li>El pedal se siente suave o se va hasta abajo</li><li>El carro se jala o vibra al frenar</li></ul></div>
+    </div>
+    <a class="btn sm" href="#cita" data-pick="sv:frenos" style="justify-self:start">Pide tu revisión de frenos</a>
   </div>
 </div></section>
 
@@ -459,7 +509,7 @@ const D={'Pide tu cita':'Book an appointment','Llantas nuevas y usadas,':'New an
 'Pedir mi cita':'Request my appointment','Enviar por WhatsApp':'Send via WhatsApp','Copiar mensaje':'Copy message','Pedir otra cita':'Book another appointment',
 'Autoking Houston LLC · Llantas y servicio para tu carro ·':'Autoking Houston LLC · Tires and car service ·','Editar sitio':'Edit site','Acceso empleados':'Staff login',
 'Entrar para editar el sitio':'Sign in to edit the site','Usa el mismo correo y contraseña de la app del taller. Solo el dueño puede guardar cambios.':'Use the same email and password as the shop app. Only the owner can save changes.',
-'Formas de pago':'Ways to pay','Tarjetas de crédito y débito, Cash App y Zelle.':'Credit and debit cards, Cash App and Zelle.','Zelle y Cash App se pagan directo al taller.':'Zelle and Cash App are paid directly to the shop.','Correo':'Email','Contraseña':'Password','Entrar':'Sign in','Cerrar':'Close'};
+'Formas de pago':'Ways to pay','Tarjetas de crédito y débito, Cash App y Zelle.':'Credit and debit cards, Cash App and Zelle.','Zelle y Cash App se pagan directo al taller.':'Zelle and Cash App are paid directly to the shop.','Los cuatro servicios que más nos piden. Son baratos y te ahorran mucho dinero. Toca cada uno para ver por qué importa y cada cuándo hacerlo.':'The four services people ask for most. They are inexpensive and save you a lot of money. Tap each one to see why it matters and how often to do it.','Frenos':'Brakes','Frenos a tiempo, carro seguro':'Brakes on time, a safe car','Las balatas se gastan con cada frenada. Cambiarlas a tiempo es un trabajo barato; si esperas a que rechinen, el metal se come los discos y la reparación cuesta mucho más.':'Brake pads wear down every time you stop. Replacing them on time is a cheap job; if you wait until they squeal, metal eats into the rotors and the repair costs much more.','Revísalos cada 10,000 a 12,000 millas o cada vez que cambias llantas. Las balatas suelen durar de 25,000 a 60,000 millas, según cómo manejes.':'Have them checked every 10,000 to 12,000 miles or whenever you change tires. Pads usually last 25,000 to 60,000 miles, depending on how you drive.','Rechinan o truenan al frenar':'Squealing or grinding when you brake','El pedal se siente suave o se va hasta abajo':'The pedal feels soft or sinks to the floor','El carro se jala o vibra al frenar':'The car pulls or shakes when you brake','Pide tu revisión de frenos':'Book a brake check','Correo':'Email','Contraseña':'Password','Entrar':'Sign in','Cerrar':'Close'};
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
 while(n=w.nextNode()){if(n.nodeType===1){if(n.closest('script,style,#admw,#lang'))continue;for(const a of['placeholder','aria-label']){const v=n.getAttribute(a);if(v&&D[v])n.setAttribute(a,D[v])}continue}
   const p=n.parentElement;if(!p||p.closest('script,style,#admw,#lang'))continue;const k=n.nodeValue.trim();if(k&&D[k])n.nodeValue=n.nodeValue.replace(k,D[k])}}
@@ -475,7 +525,11 @@ function render(){
   const sp=live();$('#especiales').hidden=!sp.length;
   $('#spl').innerHTML=sp.map(s=>`<div class="sp"><span class="tag">${X('Especial','Special')}${s.until?X(' hasta el ',' until ')+new Date(s.until+'T12:00').toLocaleDateString(LOC,{day:'numeric',month:'long'}):''}</span><h3>${esc(spT(s))}</h3>${spD(s)?`<p>${esc(spD(s))}</p>`:''}${+s.price?`<div class="price">${money(s.price)}</div>`:''}<a class="btn sm" href="#cita" data-pick="sp:${esc(s.id)}">${X('Lo quiero','I want it')}</a></div>`).join('');
   const card=s=>`<div class="svc${s.hl?' hl':''}${PROMO[s.id]?' has-promo':''}">${PROMO[s.id]?`<img class="promo" src="${PROMO[s.id]}" width="540" height="960" loading="lazy" alt="${X('Anuncio: llantas usadas garantizadas desde $40 con instalación, hasta 60% de descuento. 13485 Bellaire Blvd, Houston TX 77083. 832-566-3705.','Ad: guaranteed pre-owned tires from $40 including installation, up to 60% off. 13485 Bellaire Blvd, Houston TX 77083. 832-566-3705.')}">`:''}<div class="ic">${ICON[s.id]||ICON.general}</div>${s.hl?`<span class="gar">${ICON.shield}${X('Garantizadas','Guaranteed')}</span>`:''}<h3>${esc(svT(s,1))}</h3>${svT(s,4)?`<p class="offer">${esc(svT(s,4))}</p>`:''}${svT(s,3)?`<p class="why"><b class="lb">${X('Por qué importa','Why it matters')}</b>${esc(svT(s,3))}</p>`:''}${s.price||+s.pre?`<div class="price">${esc(prT(s.price))}${+s.pre?` <small>${s.price?'· ':''}${X('aparta con','reserve with')} ${money(s.pre)}</small>`:''}</div>`:''}</div>`;
-  $('#svl').innerHTML=C.services.filter(s=>s.cat!=='me').map(card).join('');$('#svm').innerHTML=C.services.filter(s=>s.cat==='me').map(card).join('');
+  $('#svl').innerHTML=C.services.filter(s=>s.cat!=='me'&&s.id!=='balanceo').map(card).join('');const TABS={alineacion:'tb-al',balanceo:'tb-ba',aceite:'tb-ac',frenos:'tb-fr'};
+  const mx=s=>`<div class="mx-it"><div class="mx-ic">${ICON[s.id]||ICON.general}</div><div class="mx-tx"><h3>${esc(svT(s,1))}</h3><p>${esc(svT(s,2))}</p><div class="mx-bt"><a class="btn sm" href="#cita" data-pick="sv:${s.id}">${X('Pedir cita','Book now')}</a>${TABS[s.id]?`<button type="button" class="mx-more" data-tab="${TABS[s.id]}">${X('Ver más','Learn more')}</button>`:''}</div></div></div>`;
+  const me=C.services.filter(s=>s.cat==='me'),rt=['frenos','aceite','alineacion','balanceo'];
+  const mxs=s=>`<button type="button" class="mx-it mx-s" data-tab="${TABS[s.id]}"><span class="mx-ic">${ICON[s.id]||ICON.general}</span><span class="mx-tx"><b>${esc(svT(s,1))}</b><span>${X('Por qué importa y cada cuándo','Why it matters and how often')} →</span></span></button>`;
+  $('#svm').innerHTML=me.filter(s=>!rt.includes(s.id)).map(mx).join('');$('#svm2').innerHTML=`<p class="mx-h">${X('Lo que más nos piden','Most requested')}</p>`+rt.map(id=>C.services.find(s=>s.id===id)).filter(Boolean).map(mxs).join('');
   const tl=(C.llantas||[]).filter(t=>t.m);$('#tpl').innerHTML=tl.length?`<table class="tp"><thead><tr><th>${X('Medida','Size')}</th><th>${X('Precio','Price')}</th></tr></thead><tbody>${tl.map(t=>`<tr><td>${esc(t.m)}</td><td>${esc(prT(t.p))}</td></tr>`).join('')}</tbody></table><p class="pend">${X('Precio por llanta. Si no ves tu medida, pregúntanos.','Price per tire. If you don\'t see your size, ask us.')}</p>`:`<p class="pend">${X('Pronto publicamos precios. Mientras, pregúntanos por tu medida en tu cita o por WhatsApp.','Prices coming soon. Meanwhile, ask us about your size in your appointment request or on WhatsApp.')}</p>`;
   const cur=$('#sv').value;
   $('#sv').innerHTML=sp.map(s=>`<option value="sp:${esc(s.id)}">${X('Especial','Special')}: ${esc(spT(s))}${+s.price?' ('+money(s.price)+')':''}</option>`).join('')+C.services.map(s=>`<option value="sv:${esc(s.id)}">${esc(svT(s,1))}</option>`).join('')+'<option value="otro">'+X('Otro','Other')+'</option>';
@@ -493,7 +547,7 @@ function payUI(){const p=pick()||{amt:0},can=p.amt>0&&(C.zelle||C.cashapp||TARJE
   if(m==='Cash App'){const h=C.cashapp.replace(/^\$/,'');i.innerHTML=X(`<p>Manda <b>${money(p.amt)}</b> por Cash App a:</p>`,`<p>Send <b>${money(p.amt)}</b> via Cash App to:</p>`)+`<p class="handle">$${esc(h)}</p><a class="btn sm" target="_blank" rel="noopener" href="https://cash.app/$${encodeURIComponent(h)}/${p.amt}">${X('Abrir Cash App','Open Cash App')}</a><p class="pend">${X('Luego envía el mensaje de abajo.','Then send the message below.')}</p>`}}
 $('#sv').onchange=payUI;document.querySelectorAll('[name=pm]').forEach(r=>r.onchange=payUI);
 document.querySelectorAll('.care [role=tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('.care [role=tab]').forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$('#'+x.getAttribute('aria-controls')).hidden=!on})});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a){$('#sv').value=a.dataset.pick;payUI()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a){$('#sv').value=a.dataset.pick;payUI()}const t=e.target.closest('[data-tab]');if(t){const b=$('#'+t.dataset.tab);if(b){b.click();$('#aldia').scrollIntoView({behavior:'smooth'})}}});
 const d=new Date();d.setDate(d.getDate()+1);$('#dd').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const m=(t,ok)=>{$('#m').textContent=t;$('#m').className='msg '+(ok?'ok':'bad')};
 const rid=()=>'web-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
