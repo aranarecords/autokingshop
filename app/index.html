@@ -11,10 +11,10 @@
 <meta name="apple-mobile-web-app-title" content="Autoking">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--bg:#eef1f4;--card:#fff;--ink:#16202b;--mut:#5b6877;--line:#d0d7df;--acc:#0b6e8a;--accink:#fff;--warn:#c2410c;--ok:#1a7f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#eef2f8;--card:#fff;--ink:#0f1b33;--mut:#56637a;--line:#d6deea;--acc:#d6192b;--accink:#fff;--warn:#c2410c;--ok:#13804a;--navy:#0a2252;--navy2:#13337a;--gold:#ffc21a;--red:#e11d2e;--red2:#a50d1c;--edge:#c9d3e3;--sh:0 1px 2px rgba(10,34,82,.06),0 10px 28px -6px rgba(10,34,82,.16);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--card:#18212b;--ink:#e8edf2;--mut:#98a5b3;--line:#2b3744;--acc:#4fb3d1;--accink:#06222c;--warn:#f08a57;--ok:#5cc58b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10161d;--card:#18212b;--ink:#e8edf2;--mut:#98a5b3;--line:#2b3744;--acc:#4fb3d1;--accink:#06222c;--warn:#f08a57;--ok:#5cc58b;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1122;--card:#131d33;--ink:#eaf0fa;--mut:#9aa8c0;--line:#26344f;--acc:#ff4d5e;--accink:#fff;--warn:#ff8a5c;--ok:#4fd18b;--edge:#070d1a;--sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -8px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1122;--card:#131d33;--ink:#eaf0fa;--mut:#9aa8c0;--line:#26344f;--acc:#ff4d5e;--accink:#fff;--warn:#ff8a5c;--ok:#4fd18b;--edge:#070d1a;--sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -8px rgba(0,0,0,.6);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
 .wrap{max-width:960px;margin:0 auto;padding:16px}
@@ -85,9 +85,78 @@ body.nl .wrap>:not(h1):not(#cn):not(#login):not(#inst){display:none!important}
 .eq{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.eq:first-child{border-top:0}.eq>div{flex:1 1 220px}.eq select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;padding:0 8px}.eq .btn.alt{margin:0}.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
 .lk{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;font-size:inherit;cursor:pointer}
 @media print{.wrap>*{display:none!important}.wrap>#invw.on{display:block!important}.np{display:none!important}body{background:#fff!important;color:#000!important}.sec{background:#fff}}
+/* ===== Diseño moderno 2026: botones redondos con relieve 3D, rojo/amarillo/azul AutoKing ===== */
+html{background:var(--bg)}body{background:radial-gradient(1200px 520px at 50% -180px,rgba(19,51,122,.20),transparent 70%) no-repeat,var(--bg);font-family:"Inter","Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:radial-gradient(1200px 520px at 50% -180px,rgba(225,29,46,.16),transparent 70%) no-repeat,var(--bg)}}
+:root[data-theme="dark"] body{background:radial-gradient(1200px 520px at 50% -180px,rgba(225,29,46,.16),transparent 70%) no-repeat,var(--bg)}
+.wrap{padding:14px 14px 40px}
+/* Encabezado con logo */
+h1.hdr{position:relative;overflow:hidden;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;padding:14px 18px;border-radius:26px;color:#fff;font-size:1.25rem;font-weight:800;letter-spacing:.01em;background:radial-gradient(420px 160px at 88% -30%,rgba(255,194,26,.35),transparent 70%),radial-gradient(380px 200px at 0% 130%,rgba(225,29,46,.45),transparent 70%),linear-gradient(135deg,#0a2252 0%,#102c66 55%,#071636 100%);box-shadow:0 18px 40px -14px rgba(10,34,82,.65),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.25)}
+h1.hdr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--red),var(--gold) 50%,var(--red))}
+.hlogo{height:62px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.htx{flex:1 1 auto;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+h1.hdr #lang{margin-left:auto!important;color:#fff;text-decoration:none;padding:8px 16px;min-height:40px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(6px);transition:background .2s,transform .15s}
+h1.hdr #lang:hover{background:rgba(255,255,255,.22)}h1.hdr #lang:active{transform:scale(.96)}
+@media (max-width:520px){h1.hdr{font-size:1.05rem;padding:12px 14px}.hlogo{height:50px}}
+#cn{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px 4px;font-weight:600}
+#cn::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent);animation:pulso 2.2s ease-in-out infinite}
+body.nl #cn::before{background:var(--gold);box-shadow:0 0 0 4px rgba(255,194,26,.25)}
+@keyframes pulso{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--ok) 6%,transparent)}}
+/* Botones base: redondos con relieve */
+button{transition:transform .14s cubic-bezier(.3,.7,.4,1.4),box-shadow .14s,background-color .2s,filter .2s;-webkit-tap-highlight-color:transparent}
+.btn{border-radius:999px;color:#fff;background:linear-gradient(180deg,#ff3b4c 0%,var(--red) 45%,#c0101f 100%);box-shadow:0 5px 0 var(--red2),0 12px 22px -6px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 1px rgba(0,0,0,.25);letter-spacing:.01em;cursor:pointer}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2),0 4px 10px -4px rgba(225,29,46,.5),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:disabled{filter:grayscale(.6) opacity(.6);transform:none}
+.btn.alt{border-radius:999px;color:var(--ink);background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--bg)));border:1px solid var(--line);box-shadow:0 4px 0 var(--edge),0 8px 16px -8px rgba(10,34,82,.25);text-shadow:none;font-weight:700}
+.btn.alt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+/* Selector Llantas / Mecánica / Body work */
+.areas{gap:6px;padding:6px;margin:12px 0 0;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,var(--bg));box-shadow:inset 0 2px 6px rgba(10,34,82,.14),inset 0 -1px 0 color-mix(in srgb,var(--card) 70%,transparent)}
+.areas button{border:0;border-radius:999px;min-height:54px;background:transparent;color:var(--mut);font-weight:800}
+.areas button:hover{color:var(--ink)}
+.areas button[aria-pressed=true]{color:#fff;border:0;background:linear-gradient(180deg,#1c3f8f 0%,#0a2252 100%);box-shadow:0 0 0 2px var(--gold),0 4px 0 #050f26,0 10px 20px -6px rgba(10,34,82,.6),inset 0 1px 0 rgba(255,255,255,.25);transform:translateY(-2px)}
+/* Pestañas */
+.tabs{gap:10px;margin:14px 0 16px}
+.tabs button{flex:1 1 150px;border-radius:999px;border:1px solid var(--line);font-weight:700;min-height:50px;cursor:pointer;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--bg)));box-shadow:0 4px 0 var(--edge),0 8px 18px -10px rgba(10,34,82,.35)}
+.tabs button:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge),0 12px 22px -10px rgba(10,34,82,.4)}
+.tabs button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.tabs button[aria-selected=true]{color:#fff;border-color:transparent;background:linear-gradient(180deg,#ff3b4c 0%,var(--red) 45%,#c0101f 100%);box-shadow:0 4px 0 var(--red2),0 12px 24px -8px rgba(225,29,46,.6),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+#mqn{background:var(--gold);color:#0a2252;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* Tarjetas */
+.sec,details{border:1px solid color-mix(in srgb,var(--line) 60%,transparent);border-radius:24px;box-shadow:var(--sh)}
+.sec{padding:18px 18px 20px;margin-bottom:14px}
+details{padding:4px 18px;margin-bottom:12px;transition:box-shadow .2s}
+details[open]{box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent),var(--sh)}
+summary{font-weight:700}
+.sec>h2{display:flex;align-items:center;gap:10px;font-size:1.08rem;font-weight:800}
+.sec>h2::before{content:"";flex:none;width:6px;height:20px;border-radius:999px;background:linear-gradient(180deg,var(--gold),var(--red))}
+/* Campos */
+input[type=text],input[type=tel],input[type=search],input[type=email],input[type=password],input[type=number],input[type=date],input[type=time],textarea,select,#login input{border-radius:16px!important;border:1px solid var(--line);background:var(--bg);box-shadow:inset 0 2px 4px rgba(10,34,82,.07);transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)!important;background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 20%,transparent),inset 0 1px 2px rgba(10,34,82,.05)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+input[type=range]{accent-color:var(--red)}
+/* Chips de servicios */
+.chip span{border-radius:999px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 88%,var(--bg)));box-shadow:0 3px 0 var(--edge),0 6px 14px -8px rgba(10,34,82,.3);cursor:pointer;transition:transform .14s,box-shadow .14s,background .2s}
+.chip:hover span{transform:translateY(-1px)}
+.chip input:checked+span{color:#fff;border-color:transparent;background:linear-gradient(180deg,#1c3f8f,#0a2252);box-shadow:0 0 0 2px var(--gold),0 3px 0 #050f26,0 8px 16px -6px rgba(10,34,82,.55)}
+.chip input:checked+span::before{content:"✓ ";color:var(--gold)}
+/* Etapas, etiquetas, fotos */
+.stp span{border-radius:999px;background:var(--card)}
+.stp span.on{background:linear-gradient(180deg,#ff3b4c,#c0101f);border-color:transparent;box-shadow:0 3px 0 var(--red2)}
+.tag{border-radius:999px}
+.th img,.ph img{border-radius:14px;box-shadow:0 6px 14px -6px rgba(10,34,82,.45)}
+.th button{box-shadow:0 3px 0 #7a2a0a}
+#sig{border-radius:16px}
+#car{filter:drop-shadow(0 10px 16px rgba(10,34,82,.22))}
+.lk{color:var(--acc);font-weight:600}
+/* Entrada suave al cambiar de pantalla */
+[id^="t-"]:not([hidden]),#login{animation:entra .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{h1.hdr,.areas,.tabs{display:none!important}.sec,details{box-shadow:none!important;animation:none!important}body{background:#fff!important}}
 </style></head>
 <body class="nl"><div class="wrap">
-<h1>Autoking Houston LLC <button type="button" id="lang" class="lk" style="font-size:.95rem;font-weight:600;vertical-align:middle;margin-left:8px">English</button></h1>
+<h1 class="hdr"><img src="../logo/autoking-logo-600.png" alt="AutoKing" class="hlogo" width="600" height="300"><span class="htx">Autoking Houston LLC</span> <button type="button" id="lang" class="lk" style="font-size:.95rem;font-weight:600;vertical-align:middle;margin-left:8px">English</button></h1>
 <p class="sub" id="cn">Conectando…</p>
 <div id="inst" class="sec" hidden><p id="insttx">Instala la app en este aparato para abrirla con un toque, como cualquier otra app.</p><button type="button" class="btn" id="instb">Instalar app</button><button type="button" class="lk" id="instx">Ahora no</button></div>
 <form id="login" class="sec" autocomplete="on" hidden>
